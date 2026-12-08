@@ -1,0 +1,71 @@
+GOKARNESHWOR LIGHT ACADEMY WEBSITE — SETUP GUIDE
+=================================================
+
+FILES
+  index.html          The website
+  admin.html          The admin panel (yourwebsite/admin.html)
+  config.js           Where you paste your Supabase details
+  photos/             School photos — keep this folder name
+  supabase-setup.sql  Creates the database (run once)
+  supabase-add-sections.sql  Only if you set up the database BEFORE
+                      custom sections were added
+
+STEP 1 — Create the database (free, about 10 minutes)
+  1. Go to supabase.com and sign up (use the school's email).
+  2. Click "New project". Name: gla-website. Region: closest to Nepal
+     (e.g. Mumbai or Singapore). Choose a strong database password and save it.
+  3. When it is ready, open "SQL Editor" (left menu) → "New query".
+  4. Open supabase-setup.sql, copy everything, paste it in, click "Run".
+     You should see "Success". This creates all tables and copies in your
+     current website content.
+
+STEP 2 — Create the admin login
+  1. Supabase → Authentication → Users → "Add user" → "Create new user".
+  2. Enter the email and password the school will use for the admin panel.
+     Tick "Auto Confirm User". Add more users the same way for other staff.
+  3. IMPORTANT: Authentication → Sign In / Providers → Email →
+     turn OFF "Allow new users to sign up" and save.
+     (Otherwise strangers could create their own admin login.)
+
+STEP 3 — Connect the website
+  1. Supabase → Project Settings → API (or "Data API").
+  2. Copy the "Project URL" and the "anon public" key.
+  3. Open config.js and paste them between the quotes:
+        url: "https://xxxx.supabase.co",
+        anonKey: "eyJ...."
+     The anon key is safe to put on a website. NEVER paste the
+     "service_role" key anywhere.
+
+STEP 4 — Publish
+  1. Upload all files (index.html, admin.html, config.js, photos folder)
+     to your GitHub repository.
+  2. Vercel publishes it automatically.
+  3. Open yourwebsite/admin.html, sign in, and start editing.
+
+USING THE ADMIN PANEL
+  School details   Tagline, numbers, address, phone, email, About text,
+                   principal's message and photo, social links, logo
+  Hero slideshow   Big photos at the top of the home page
+  Custom sections  Add new sections with your own heading, text and photo
+                   (optionally shown in the top menu)
+  Notices          Add notices with a date and a PDF/photo attachment
+  News & events    News cards and the scrolling "Latest" bar
+  Facilities       Facility cards and categories
+  Our team         Staff names, roles and photos
+  Gallery          Gallery photos
+  School map       Text and photo for each part of the school map
+  Admission        Enquiries sent from the website form; copy them
+  enquiries        into Excel or Google Sheets
+
+  Changes appear on the website as soon as you click Save — just refresh
+  the website. No GitHub upload needed for content changes.
+
+GOOD TO KNOW
+  - Some photos (facilities, team, principal, logo) still come from the old
+    website gla.edu.np. Before the old site is switched off, re-upload them
+    from the admin panel (Edit → choose file → Save), or they will disappear.
+  - Photos are limited to 10 MB each. Smaller photos (under 1 MB) load faster.
+  - Supabase's free plan pauses a project after about a week with no visits.
+    A normal school website gets visits every day, so this is rarely an issue;
+    if it happens, log in to Supabase and click "Restore project".
+  - Changing the design or layout still means editing index.html.

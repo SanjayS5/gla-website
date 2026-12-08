@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gokarneshwor Light Academy</title>
+<meta name="claude:search" content="An interactive school website for Gokarneshwor Light Academy in Kathmandu with a full-screen photo slideshow of the real school, an explorable school map with satellite view, about, principal's message, facilities, news, team, gallery, step-by-step admission form and contact. Blue, orange and yellow school colours. A modern school homepage.">
+<meta name="description" content="Gokarneshwor Light Academy — English-medium community school in Gokarneshwor-4, Kathmandu. Established 2064 B.S.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bright, proud community school — clear for parents on phones
+   IDEA: a school prospectus that opens straight onto the real school
+   PICTURE: full-screen slideshow of the school's own photos, then an explorable school map
+   COLOUR+TYPE: GLA blue, orange, yellow; Plus Jakarta Sans titles, Mukta body (Nepali-ready)
+   LAYOUT: sticky nav, photo hero with floating stats, alternating bands, footer */
+:root{color-scheme:light dark;--blue:#1546b3;--deep:#0b2a6f;--orange:#f47a20;--yellow:#ffc72c;--bg:light-dark(#ffffff,#081a45);--alt:light-dark(#f2f6ff,#0d2359);--ink:light-dark(#12193a,#eef3ff);--mut:light-dark(#4a5578,#a9b8e0);--card:light-dark(#ffffff,#102a66);--line:light-dark(#dfe6f5,#1f3a7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Mukta",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,44px)}h3{font-size:20px}
+h2 i{display:block;width:64px;height:6px;border-radius:3px;margin-top:14px;background:linear-gradient(90deg,var(--orange),var(--yellow))}
+a{color:inherit}img{max-width:100%;display:block}
+.band{padding:clamp(56px,7vw,100px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 32px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;text-decoration:none;border:2px solid var(--orange);cursor:pointer;font:600 16px "Mukta",sans-serif;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(244,122,32,.35)}
+.btn.or{background:var(--orange);color:#fff}.btn.ghost{color:#fff;border-color:#fff;background:rgba(255,255,255,.08)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out;pointer-events:none}@keyframes rip{to{transform:scale(4);opacity:0}}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.ph{background:linear-gradient(135deg,var(--blue),var(--deep) 55%,var(--orange));overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--orange),var(--yellow));z-index:50}
+.top{background:var(--deep);color:#c9d6f5;font-size:14px;padding:6px max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+.top span{white-space:nowrap}.top a{text-decoration:none}
+nav{position:sticky;top:0;z-index:30;background:light-dark(rgba(255,255,255,.96),rgba(8,26,69,.96));backdrop-filter:blur(8px);border-bottom:3px solid var(--orange);transition:box-shadow .3s}
+nav.sh{box-shadow:0 6px 24px rgba(11,42,111,.18)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px "Plus Jakarta Sans",sans-serif;line-height:1.1}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--blue);transition:transform .6s}
+.brand:hover img{transform:rotate(360deg)}
+.brand small{display:block;font:400 13px "Mukta",sans-serif;color:var(--mut)}
+.menu{display:flex;gap:2px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.menu a{white-space:nowrap;position:relative;display:block;padding:10px 11px;border-radius:8px;text-decoration:none;font-weight:600}
+.menu a:not(.btn)::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:3px;border-radius:2px;background:var(--orange);transform:scaleX(0);transition:transform .25s}
+.menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
+.menu a.on{color:var(--orange)}.menu a.btn.on{color:#fff}
+.menu .btn{margin-left:6px;min-height:44px;color:#fff}
+#tog{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:22px;cursor:pointer}
+@media(max-width:1060px){#tog{display:block}.menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 16px 18px;border-bottom:3px solid var(--orange)}.menu.open{display:flex;animation:fade .25s ease-out}.menu .btn{margin:8px 0 0}}
+</style>
+<div id="loader" aria-hidden="true"><div class="lring"><span>GLA</span></div></div>
+<div id="bar"></div>
+<div class="top"><div class="wrap">
+  <span>📍 <span data-k="address">Gokarneshwor-4, Kathmandu</span></span>
+  <span>☎ <a data-tel href="tel:015134075">01-5134075</a> · <a data-mail href="mailto:info@gla.edu.np">info@gla.edu.np</a></span>
+</div></div>
+<nav><div class="wrap">
+  <a class="brand" href="#home"><img id="logo" src="https://gla.edu.np/setting/277479565.jpg" alt="GLA logo" onerror="this.style.visibility='hidden'"><span>Gokarneshwor Light Academy<small>Estd. 2064 B.S.</small></span></a>
+  <button id="tog" aria-label="Open menu" aria-expanded="false">☰</button>
+  <ul class="menu" id="menu">
+    <li><a href="#about">About</a></li><li><a href="#school">School</a></li><li><a href="#principal">Principal</a></li><li><a href="#facilities">Facilities</a></li>
+    <li><a href="#news">News</a></li><li><a href="#team">Team</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact</a></li>
+    <li><a class="btn or" href="#admission">Admission</a></li>
+  </ul>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--deep)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.slide.on img{animation:kb 9s ease-out both}@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,26,69,.88) 0%,rgba(8,26,69,.55) 45%,rgba(8,26,69,.05) 80%),linear-gradient(0deg,rgba(8,26,69,.75),transparent 45%)}
+.hero .wrap{position:relative;z-index:2;width:100%;max-width:1240px;padding:0 max(5vw,16px) clamp(90px,12vw,130px)}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--yellow);color:#12193a;font-weight:600;font-size:14px;border-radius:999px;padding:4px 14px;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6vw,68px);max-width:12ch;margin-bottom:.25em}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p{color:#e3eaff;font-size:clamp(17px,1.8vw,20px);max-width:46ch;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .badge,.hero h1,.hero p,.cta{animation:up .9s ease-out both}.hero h1{animation-delay:.1s}.hero p{animation-delay:.2s}.cta{animation-delay:.3s}@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.sdots{position:absolute;z-index:3;right:max(5vw,16px);bottom:clamp(100px,13vw,140px);display:flex;gap:8px}
+.sdots button{width:12px;height:12px;border-radius:6px;border:0;background:rgba(255,255,255,.5);cursor:pointer;transition:.3s;padding:0}
+.sdots button.on{width:34px;background:var(--yellow)}
+.scap{position:absolute;z-index:3;right:max(5vw,16px);bottom:clamp(124px,15vw,166px);font-size:14px;color:#dbe5ff}
+.stats{position:relative;z-index:4;margin:-64px auto 0;max-width:1100px;padding:0 max(5vw,16px)}
+.stats .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-radius:20px;box-shadow:0 20px 50px rgba(11,42,111,.2);overflow:hidden;border-bottom:6px solid var(--orange)}
+.stats div{padding:20px 16px;text-align:center;border-right:1px solid var(--line);transition:background .2s}
+.stats div:hover{background:var(--alt)}.stats div:last-child{border-right:0}
+.stats b{display:block;font:800 clamp(22px,2.8vw,32px) "Plus Jakarta Sans",sans-serif;color:var(--blue);white-space:nowrap}
+:root[data-theme=dark] .stats b{color:var(--yellow)}
+.stats span{font-size:14px;color:var(--mut)}
+@media(max-width:820px){.stats .in{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-bottom:1px solid var(--line)}.stats div:last-child{grid-column:1/-1}}
+</style>
+<header class="hero" id="home">
+  <div id="slides" style="position:absolute;inset:0"><div class="slide on"><img src="photos/campus-courtyard.jpg" alt="Our courtyard"></div></div>
+  <div class="wrap">
+    <span class="badge" data-k="hero_badge">★ Admissions open</span>
+    <h1>Gokarneshwor <em>Light</em> Academy</h1>
+    <p data-k="tagline">An English-medium community school in Gokarneshwor, Kathmandu — value education for creativity, since 2064 B.S.</p>
+    <div class="cta"><a class="btn or" href="#admission">Apply for admission</a><a class="btn ghost" href="#school">Explore our school</a></div>
+  </div>
+  <div class="scap" id="scap" aria-live="polite">Our courtyard</div>
+  <div class="sdots" id="sdots"></div>
+  <a class="scrolldn" href="#about" aria-label="Scroll down"><span></span></a>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64 C240 120 480 0 720 40 S1200 120 1440 50 V120 H0Z" fill="var(--bg)"/><path d="M0 84 C260 130 520 30 760 64 S1220 128 1440 80 V120 H0Z" fill="var(--bg)" opacity=".6"/></svg>
+</header>
+<div class="stats"><div class="in">
+  <div><b id="st-est" data-n="2064" data-s=" B.S.">2064 B.S.</b><span>Established</span></div>
+  <div><b id="st-stu" data-n="370" data-s="+">370+</b><span>Students</span></div>
+  <div><b id="st-staff" data-n="25" data-s="">25</b><span>Teaching &amp; non-teaching staff</span></div>
+  <div><b>CDC</b><span>National curriculum</span></div>
+  <div><b>English</b><span>Medium of instruction</span></div>
+</div></div>
+
+<style>
+.ticker{display:flex;align-items:center;max-width:1100px;margin:28px auto 0;border-radius:999px;background:var(--yellow);color:#12193a;font-weight:600;font-size:15px;overflow:hidden;width:calc(100% - 2*max(5vw,16px))}
+.ticker b{flex:none;background:var(--orange);color:#fff;padding:8px 18px;z-index:1}
+.track{position:relative;flex:1;height:40px;overflow:hidden}
+.tk{position:absolute;inset:0;display:flex;align-items:center;padding:0 18px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(100%);transition:opacity .5s,transform .5s}
+.tk.on{opacity:1;transform:none}.tk.out{opacity:0;transform:translateY(-100%)}
+.tk:hover{text-decoration:underline}
+.tkn{flex:none;font-size:13px;padding:0 14px;opacity:.75}
+</style>
+<div class="ticker" aria-label="Latest news"><b>Latest</b><div class="track" id="track" aria-live="polite"></div><span class="tkn" id="tkn"></span></div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.tabs,.filters{display:flex;flex-wrap:wrap;gap:8px}
+.tabs{margin:6px 0 16px}
+.tabs button,.filters button,.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Mukta",sans-serif;cursor:pointer;transition:.2s}
+.tabs button.on,.filters button.on,.seg button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pane{display:none;animation:fade .4s ease-out}.pane.on{display:block}
+.quote{border-left:4px solid var(--orange);padding:4px 0 4px 18px;font-size:19px;margin:20px 0 0}
+.collage{position:relative;padding:0 0 60px 0}
+.collage .big{aspect-ratio:4/3;border-radius:22px;box-shadow:16px 16px 0 var(--yellow)}
+.collage .small{position:absolute;right:-8px;bottom:0;width:58%;aspect-ratio:1078/380;border-radius:14px;border:5px solid var(--bg);box-shadow:0 14px 30px rgba(11,42,111,.25)}
+.collage .since{position:absolute;left:-10px;top:24px;background:var(--orange);color:#fff;border-radius:16px;padding:10px 16px;font:800 15px "Plus Jakarta Sans",sans-serif;line-height:1.2;box-shadow:0 10px 24px rgba(244,122,32,.35)}
+.collage .since b{display:block;font-size:24px}
+@media(max-width:860px){.two{grid-template-columns:1fr}.collage .big{box-shadow:10px 10px 0 var(--yellow)}.collage .since{left:8px}.collage .small{right:0}}
+</style>
+<section class="band" id="about"><div class="wrap two">
+  <div>
+    <h2>About our school<i></i></h2>
+    <div class="tabs" role="tablist">
+      <button class="on" role="tab" data-t="p1">Our story</button><button role="tab" data-t="p2">Our values</button><button role="tab" data-t="p3">How we teach</button>
+    </div>
+    <div class="pane on" id="p1"><p data-k="about_story">Gokarneshwor Light Academy is a community-based private secondary school teaching in English medium. It was founded in 2064 B.S. by local residents of Makalbari, Gokarneshwor, and today serves more than 370 students with a team of 25 teaching and non-teaching staff.</p></div>
+    <div class="pane" id="p2"><p data-k="about_values">Our theme is value education for creativity: we nurture virtues such as respect for parents, loyalty and courtesy alongside strong academics.</p></div>
+    <div class="pane" id="p3"><p data-k="about_teach">We follow the CDC curriculum with a self-learning approach, blending eastern cultural values with modern teaching methods and technology.</p></div>
+    <p class="quote">“<span data-k="quote">Quality education for creating worldwide competence.</span>”</p>
+  </div>
+  <div class="collage">
+    <div class="big ph tilt"><img src="photos/campus-main.jpg" alt="Block A of Gokarneshwor Light Academy" loading="lazy"></div>
+    <div class="small ph"><img src="photos/campus-blocka.jpg" alt="Block A with playground and blue staircase" loading="lazy"></div>
+    <div class="since">Since<b>2064 B.S.</b></div>
+  </div>
+</div></section>
+
+<style>
+#school{background:var(--alt)}
+.seg{display:inline-flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:20px}
+.seg button{border:0}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;position:relative}
+.plan svg{width:100%;height:auto;display:block}
+.zone{cursor:pointer}.zone .z{transition:stroke .2s,stroke-width .2s,filter .2s}
+.zone:hover .z,.zone.on .z{stroke:var(--orange);stroke-width:5}
+.zone text{font:700 15px "Plus Jakarta Sans",sans-serif;pointer-events:none}
+.sat{display:none;border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:420px;position:relative;background:var(--card)}
+.sat iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sat p{position:absolute;inset:auto 0 0;margin:0;padding:10px 14px;font-size:14px;background:var(--card);color:var(--mut)}
+.mode-sat .plan{display:none}.mode-sat .sat{display:block}
+.info{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.info .ph{aspect-ratio:16/10}
+.info .tx{padding:20px 22px 24px;animation:fade .4s}
+.info p{margin:0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px "Mukta",sans-serif;cursor:pointer}
+.chips button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="school"><div class="wrap">
+  <h2>Explore our school<i></i></h2>
+  <p class="lead">Tap any part of the school map to see it — or switch to the satellite view to see us from above.</p>
+  <div class="seg" role="group" aria-label="Map view"><button class="on" data-m="plan">School map</button><button data-m="sat">Satellite view</button></div>
+  <div class="cgrid" id="cgrid">
+    <div>
+      <div class="plan">
+        <svg viewBox="0 0 600 420" role="img" aria-label="School map with Block A, Block B, Block C, garden, stage, basketball and volleyball courts">
+          <rect x="0" y="0" width="600" height="420" rx="16" fill="#d9d3c3"/>
+          <g stroke="#cbc4b2" stroke-width="1"><path d="M0 60H600M0 120H600M0 180H600M0 240H600M0 300H600M0 360H600M60 0V420M120 0V420M180 0V420M240 0V420M300 0V420M360 0V420M420 0V420M480 0V420M540 0V420"/></g>
+          <g class="zone" data-z="garden" tabindex="0" role="button" aria-label="Garden"><rect class="z" x="14" y="14" width="146" height="86" rx="10" fill="#78bf55" stroke="#4d9a35" stroke-width="2"/><g fill="#2f8a3e"><circle cx="40" cy="42" r="14"/><circle cx="72" cy="66" r="12"/><circle cx="128" cy="40" r="13"/></g><text x="87" y="92" text-anchor="middle" fill="#123d12">Garden</text></g>
+          <g class="zone" data-z="b" tabindex="0" role="button" aria-label="Block B"><rect class="z" x="168" y="14" width="262" height="70" rx="6" fill="#eef08a" stroke="#2753c9" stroke-width="3"/><rect x="168" y="14" width="262" height="14" fill="#de4a6b"/><g fill="#2f63d8"><rect x="186" y="44" width="22" height="16"/><rect x="226" y="44" width="22" height="16"/><rect x="350" y="44" width="22" height="16"/><rect x="390" y="44" width="22" height="16"/></g><text x="299" y="62" text-anchor="middle" fill="#0b2a6f">Block B</text></g>
+          <g class="zone" data-z="stage" tabindex="0" role="button" aria-label="Stage"><rect class="z" x="438" y="14" width="78" height="80" rx="6" fill="#f47a20" stroke="#c45a0b" stroke-width="2"/><rect x="446" y="22" width="62" height="20" fill="#ffc72c"/><path d="M450 40 l10 -12 8 8 10 -14 12 18z" fill="#2f8a3e"/><text x="477" y="76" text-anchor="middle" fill="#fff">Stage</text></g>
+          <g class="zone" data-z="a" tabindex="0" role="button" aria-label="Block A"><rect class="z" x="14" y="108" width="76" height="298" rx="6" fill="#eef08a" stroke="#2753c9" stroke-width="3"/><rect x="14" y="108" width="14" height="298" fill="#de4a6b"/><g fill="#2f63d8"><rect x="50" y="130" width="18" height="24"/><rect x="50" y="180" width="18" height="24"/><rect x="50" y="300" width="18" height="24"/><rect x="50" y="350" width="18" height="24"/></g><text x="56" y="262" text-anchor="middle" fill="#0b2a6f">Block A</text></g>
+          <g class="zone" data-z="c" tabindex="0" role="button" aria-label="Block C"><rect class="z" x="524" y="14" width="62" height="392" rx="6" fill="#eef08a" stroke="#2753c9" stroke-width="3"/><rect x="572" y="14" width="14" height="392" fill="#de4a6b"/><g fill="#2f63d8"><rect x="534" y="130" width="18" height="24"/><rect x="534" y="200" width="18" height="24"/><rect x="534" y="300" width="18" height="24"/></g><text x="551" y="268" text-anchor="middle" fill="#0b2a6f">Block C</text></g>
+          <g class="zone" data-z="bball" tabindex="0" role="button" aria-label="Basketball court"><rect class="z" x="118" y="124" width="170" height="270" rx="4" fill="#2c62d1" stroke="#fff" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="2.5"><path d="M118 259H288"/><circle cx="203" cy="259" r="28"/><rect x="173" y="124" width="60" height="56" fill="#f08a2c"/><rect x="173" y="338" width="60" height="56" fill="#f08a2c"/></g><circle cx="203" cy="138" r="6" fill="none" stroke="#f47a20" stroke-width="3"/><circle cx="203" cy="380" r="6" fill="none" stroke="#f47a20" stroke-width="3"/><text x="203" y="232" text-anchor="middle" fill="#fff">Basketball</text></g>
+          <g class="zone" data-z="vball" tabindex="0" role="button" aria-label="Volleyball court"><rect class="z" x="318" y="150" width="180" height="220" rx="4" fill="#e9772b" stroke="#fff" stroke-width="3"/><g stroke="#fff" stroke-width="2.5"><path d="M318 260H498"/><path d="M318 222H498M318 298H498" stroke-width="1.5"/></g><path d="M310 260H506" stroke="#12193a" stroke-width="4" stroke-dasharray="4 3"/><text x="408" y="200" text-anchor="middle" fill="#fff">Volleyball</text></g>
+          <text x="300" y="412" text-anchor="middle" font-size="12" fill="#6b6455" font-family="sans-serif">Main gate side</text>
+        </svg>
+      </div>
+      <div class="sat">
+        <iframe title="Satellite view of Gokarneshwor Light Academy" loading="lazy" src="https://maps.google.com/maps?q=Gokarneshwor%20Light%20Academy&amp;t=k&amp;z=19&amp;output=embed"></iframe>
+        <p>Satellite imagery © Google. <a href="https://maps.google.com/?q=Gokarneshwor+Light+Academy&amp;t=k">Open in Google Maps</a></p>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="info" id="info"></div>
+  </div>
+</div></section>
+
+<style>
+.pcard{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--orange);border-radius:0 0 24px 24px;padding:clamp(22px,4vw,44px);position:relative}
+.pcard::before{content:"“";position:absolute;right:28px;top:-10px;font:800 140px/1 "Plus Jakarta Sans",sans-serif;color:var(--yellow);opacity:.5}
+.pcard .ph{aspect-ratio:4/5;border-radius:16px}
+.more{display:none}.more.open{display:block;animation:fade .4s}
+.rm{background:none;border:0;color:var(--orange);font:600 16px "Mukta",sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
+.sig{font-weight:600;margin-top:18px}.sig small{display:block;color:var(--mut);font-weight:400}
+@media(max-width:700px){.pcard{grid-template-columns:1fr}.pcard .ph{max-width:240px}}
+</style>
+<section class="band" id="principal"><div class="wrap">
+  <h2>Message from the Principal<i></i></h2>
+  <div class="pcard">
+    <div class="ph tilt" id="pphoto"><img src="https://gla.edu.np/principal/XIS4USG5ojsgrFkQ5ikJXcdXZT1BxQw3si2mGxQb.jpeg" alt="Principal" loading="lazy" onerror="this.remove()"></div>
+    <div>
+      <p data-k="principal_msg1">At Gokarneshwor Light Academy we aim for the all-round development of every child — helping students build their abilities, love learning and grow in character.</p>
+      <div class="more" id="more">
+        <p data-k="principal_msg2">We provide the facilities a modern school should offer and keep upgrading our infrastructure towards international standards. We teach our students to respect animals and protect the environment, and our strong academic programme is designed to develop creative, imaginative and dependable young people.</p>
+        <p data-k="principal_msg3">Our teachers and staff are committed to supporting each student's growth and encouraging them to take part fully in school life.</p>
+      </div>
+      <button class="rm" id="rm" aria-expanded="false" aria-controls="more">Read full message ↓</button>
+      <p class="sig"><span data-k="principal_name">Mr. Sauryanath Acharya</span><small>Principal</small></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#facilities{background:var(--alt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease-out,box-shadow .3s,opacity .3s}
+.card:hover{box-shadow:0 18px 40px rgba(11,42,111,.2)}.card:hover img{transform:scale(1.08)}
+.card.hide{display:none}
+.card .ph{aspect-ratio:16/10}
+.card .tx{padding:18px 20px 22px}.card p{margin:0;color:var(--mut);font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:#12193a;background:var(--yellow);border-radius:6px;padding:1px 8px;margin-bottom:8px}
+.tag.Festival{background:var(--orange);color:#fff}.tag.Learning{background:var(--blue);color:#fff}
+.filters{margin:-12px 0 26px}
+.filters span{font-size:14px;color:var(--mut);align-self:center;margin-left:4px}
+</style>
+<section class="band" id="facilities"><div class="wrap">
+  <h2>Our facilities &amp; activities<i></i></h2>
+  <p class="lead">Learning at GLA goes beyond the classroom — through performance, sport, travel and meeting inspiring people.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter facilities">
+    <button class="on" data-f="all">All</button><button data-f="Activity">Activities</button><button data-f="Facility">Facilities</button><button data-f="Learning">Learning</button><button data-f="Festival">Festivals</button><span id="fcount" aria-live="polite"></span>
+  </div>
+  <p class="swipe">Swipe to see more →</p>
+  <div class="grid" id="fac"></div>
+</div></section>
+
+<style>
+#news{position:relative;color:#fff;background:var(--deep);overflow:hidden}
+#news::before{content:"";position:absolute;inset:0;background:url(photos/campus-wide.jpg) center/cover;opacity:.18}
+#news .wrap{position:relative}
+#news .lead{color:#dbe5ff}
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ncard{position:relative;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,background .3s}
+.ncard:hover{transform:translateY(-6px);background:rgba(255,255,255,.16)}
+.ncard .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--yellow)}
+.ncard:nth-child(2) .ic{background:var(--orange)}
+.ncard p{margin:0;color:#dbe5ff;font-size:16px}
+.ncard a{margin-top:auto;color:var(--yellow);font-weight:600;text-decoration:none}
+.notices{margin-top:36px;background:rgba(255,255,255,.95);color:#12193a;border-radius:20px;padding:clamp(18px,3vw,28px);border-left:0;border-top:6px solid var(--yellow)}
+.notice{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid #e3e8f4}
+.notice:last-child{border-bottom:0}
+.notice time{background:var(--blue);color:#fff;border-radius:12px;padding:6px 10px;text-align:center;font-weight:600;font-size:13px;line-height:1.2;white-space:nowrap}
+.notice time b{display:block;font:800 22px "Plus Jakarta Sans",sans-serif}
+.notice h4{margin:0 0 2px;font:800 17px "Plus Jakarta Sans",sans-serif}
+.notice p{margin:0;color:#4a5578;font-size:16px}
+.notice a{color:var(--orange);font-weight:600}
+.empty{color:#4a5578;margin:0}
+@media(max-width:820px){.news{grid-template-columns:1fr}}
+</style>
+<section class="band" id="news"><div class="wrap">
+  <h2>News &amp; events<i></i></h2>
+  <p class="lead">Latest achievements and activities of our students.</p>
+  <p class="swipe">Swipe to see more →</p>
+  <div class="news" id="newslist"></div>
+  <div class="notices" id="notices">
+    <h3>Notices</h3>
+    <div id="noticelist"><p class="empty">No notices at the moment.</p></div>
+  </div>
+</div></section>
+
+<style>
+.csec:nth-of-type(odd){background:var(--alt)}
+.csec .two{align-items:center}
+.csec.left .cimg{order:-1}
+.cimg{aspect-ratio:4/3;border-radius:28px;box-shadow:0 30px 60px rgba(11,42,111,.18),-16px 16px 0 var(--yellow)}
+.csec.left .cimg{box-shadow:0 30px 60px rgba(11,42,111,.18),16px 16px 0 var(--orange)}
+.ctext p{margin:0 0 14px;color:var(--mut)}
+.csec.noimg .two{grid-template-columns:1fr;max-width:820px}
+@media(max-width:860px){.csec .cimg{order:-1}}
+</style>
+<div id="custom"></div>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.member{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 16px}
+.member .ph{width:150px;height:150px;border-radius:50%;margin:0 auto 12px;border:4px solid var(--yellow);outline:4px solid var(--orange);outline-offset:-1px;transition:transform .3s}
+.member:hover .ph{transform:scale(1.06) rotate(-3deg)}
+.member b{font-family:"Plus Jakarta Sans",sans-serif}.member span{display:block;color:var(--mut);font-size:15px}
+</style>
+<section class="band" id="team"><div class="wrap">
+  <h2>Our team<i></i></h2>
+  <p class="lead">25 dedicated teaching and non-teaching staff support our students every day.</p>
+  <div class="team" id="teamlist"></div>
+</div></section>
+
+<style>
+#gallery{background:var(--alt)}
+.mason{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:170px;gap:12px}
+.mason figure{margin:0;border-radius:14px;position:relative;cursor:zoom-in}
+.mason figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.mason figure:nth-child(4){grid-column:span 2}
+.mason figure:hover img{transform:scale(1.06)}
+.mason figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 8px;color:#fff;background:linear-gradient(transparent,rgba(8,26,69,.85));font-weight:600;font-size:15px;opacity:0;transition:opacity .3s}
+.mason figure:hover figcaption,.mason figure:focus figcaption{opacity:1}
+@media(max-width:760px){.mason{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}.mason figure:nth-child(4){grid-column:span 2}.mason figcaption{opacity:1}}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(5,16,45,.94);display:none;align-items:center;justify-content:center;padding:60px 16px}
+#lb.open{display:flex;animation:fade .3s}
+#lb .box{max-width:min(1000px,100%);width:100%;aspect-ratio:4/3;border-radius:14px;position:relative}
+#lb .box img{object-fit:contain;background:#05102d}
+#lb p{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;margin:0;font-weight:600}
+#lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px;cursor:pointer}
+#lbx{top:14px;right:14px}#lbp{left:14px;top:50%}#lbn{right:14px;top:50%}
+</style>
+<section class="band" id="gallery"><div class="wrap">
+  <h2>Gallery<i></i></h2>
+  <p class="lead">Moments from our school and activities. Tap a photo to view it full size.</p>
+  <div class="mason" id="gal"></div>
+</div></section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="box ph" id="lbimg"></div><p id="lbcap"></p>
+  <button id="lbx" aria-label="Close">✕</button><button id="lbp" aria-label="Previous">‹</button><button id="lbn" aria-label="Next">›</button>
+</div>
+
+<style>
+.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(11,42,111,.12)}
+.steps{display:flex;gap:8px;margin-bottom:22px}
+.steps div{flex:1;font-size:14px;font-weight:600;color:var(--mut)}
+.steps div::before{content:"";display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:6px;transition:background .4s}
+.steps div.on{color:var(--ink)}.steps div.on::before{background:linear-gradient(90deg,var(--orange),var(--yellow))}
+.step{display:none;gap:16px}.step.on{display:grid;animation:fade .35s}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px "Mukta",sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 4px rgba(244,122,32,.2)}
+.bad{border-color:#d93025!important}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:20px}
+.btn.back{background:none;color:var(--ink);border-color:var(--line)}
+.review{background:var(--alt);border-radius:12px;padding:12px 16px;font-size:15px}
+.review div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.review span{color:var(--mut)}
+#ok{display:none;text-align:center;padding:24px 0}#ok.on{display:block;animation:fade .4s}
+#ok b{display:block;font:800 26px "Plus Jakarta Sans",sans-serif;margin-bottom:6px}
+.conf{position:absolute;top:-10px;width:8px;height:14px;pointer-events:none;animation:fall 1.8s ease-in forwards}@keyframes fall{to{transform:translate(var(--x),520px) rotate(720deg);opacity:0}}
+.admpic{aspect-ratio:16/9;border-radius:18px;margin-top:22px}
+</style>
+<section class="band" id="admission"><div class="wrap two">
+  <div>
+    <h2>Admission enquiry<i></i></h2>
+    <p class="lead">Admissions are open. Fill in the form and our office will contact you, or visit us at Gokarneshwor-4, Kathmandu.</p>
+    <p>☎ <a data-tel href="tel:015134075">01-5134075</a><br>✉ <a data-mail href="mailto:info@gla.edu.np">info@gla.edu.np</a></p>
+    <div class="admpic ph"><img src="photos/campus-blocka.jpg" alt="Block A and children's playground" loading="lazy"></div>
+  </div>
+  <form class="form" id="adm" action="" method="POST" novalidate>
+    <div class="steps" aria-hidden="true"><div class="on">1. Student</div><div>2. Parent</div><div>3. Confirm</div></div>
+    <div class="step on" data-s="0">
+      <label>Student's name<input name="student" required autocomplete="off"></label>
+      <label>Applying for class<select name="class" required><option value="">Choose…</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+    </div>
+    <div class="step" data-s="1">
+      <label>Parent / guardian name<input name="parent" required></label>
+      <label>Phone number<input name="phone" type="tel" required inputmode="tel"></label>
+    </div>
+    <div class="step" data-s="2">
+      <div class="review" id="review"></div>
+      <label>Message (optional)<textarea name="message" rows="3"></textarea></label>
+    </div>
+    <div class="row" id="ctrl"><button type="button" class="btn back" id="bk" style="visibility:hidden">← Back</button><button type="button" class="btn or" id="nx">Next →</button></div>
+    <div id="ok" role="status"><b>Thank you! 🎉</b>Your enquiry has been received. We will contact you soon.</div>
+  </form>
+</div></section>
+
+<style>
+#contact{background:var(--alt)}
+.map{border-radius:18px;overflow:hidden;min-height:320px;background:var(--card);border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+.cinfo p{margin:0 0 14px}
+.copyrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cp{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font:600 13px "Mukta",sans-serif;cursor:pointer;min-height:32px}
+</style>
+<section class="band" id="contact"><div class="wrap two">
+  <div class="cinfo">
+    <h2>Contact us<i></i></h2>
+    <p><strong>Address</strong><br><span data-k="address">Gokarneshwor-4, Kathmandu</span>, Nepal</p>
+    <p><strong>Phone</strong><br><span class="copyrow"><a data-tel href="tel:015134075">01-5134075</a><button class="cp" data-c="phone">Copy</button></span></p>
+    <p><strong>Email</strong><br><span class="copyrow"><a data-mail href="mailto:info@gla.edu.np">info@gla.edu.np</a><button class="cp" data-c="email">Copy</button></span></p>
+    <p><a class="btn or" href="https://maps.google.com/?q=Gokarneshwor+Light+Academy">Open in Google Maps</a></p>
+  </div>
+  <div class="map"><iframe title="Map to Gokarneshwor Light Academy" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14126.048968652201!2d85.387381!3d27.7323423!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x264350a420191f74!2sGokarneshwor%20Light%20Academy!5e0!3m2!1sen!2snp!4v1572956848041!5m2!1sen!2snp"></iframe></div>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#c9d6f5;padding:40px max(5vw,16px) 24px;border-top:6px solid var(--orange)}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer h3{color:#fff;font-size:17px}footer a{text-decoration:none;display:block;padding:4px 0;transition:color .2s,transform .2s}footer a:hover{color:var(--yellow);transform:translateX(4px)}
+.copy{border-top:1px solid #1f3a7c;margin-top:28px;padding-top:16px;font-size:14px;text-align:center}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+#up{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s;z-index:40;display:grid;place-items:center}
+#up.show{opacity:1;pointer-events:auto;transform:none}
+#up svg{position:absolute;inset:0;transform:rotate(-90deg)}
+</style>
+<section class="ctab" aria-label="Admissions">
+  <img src="photos/campus-wide.jpg" alt="" loading="lazy">
+  <div class="in">
+    <div><h2>Admissions are open</h2><p>Give your child value education for creativity at Gokarneshwor Light Academy. Send an enquiry or call our office today.</p></div>
+    <div class="cta"><a class="btn or" href="#admission">Apply for admission</a><a class="btn ghost" data-telhref href="tel:015134075">Call the school</a></div>
+  </div>
+</section>
+<div class="mbar" role="navigation" aria-label="Quick actions"><a data-telhref href="tel:015134075"><i>📞</i>Call</a><a class="mid" href="#admission"><i>📝</i>Apply</a><a href="https://maps.google.com/?q=Gokarneshwor+Light+Academy"><i>📍</i>Directions</a></div>
+<footer>
+  <div class="wrap">
+    <div><h3>Gokarneshwor Light Academy</h3><p>Value education for creativity. English-medium community school, estd. 2064 B.S.</p></div>
+    <div><h3>Quick links</h3><a href="#about">About</a><a href="#school">School</a><a href="#news">News &amp; Events</a><a href="#gallery">Gallery</a><a href="#admission">Admission</a><a href="#contact">Contact</a></div>
+    <div><h3>Follow us</h3><a data-href="facebook" href="https://www.facebook.com/glaschool/">Facebook</a><a data-href="youtube" href="https://www.youtube.com/channel/UCK5yh8dvkwIhub4MwgCg59w">YouTube</a></div>
+  </div>
+  <p class="copy">© <span id="yr"></span> Gokarneshwor Light Academy, Gokarneshwor-4, Kathmandu</p>
+</footer>
+<button id="up" aria-label="Back to top"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4"/><circle id="ring" cx="28" cy="28" r="25" fill="none" stroke="#ffc72c" stroke-width="4" stroke-dasharray="157" stroke-dashoffset="157" stroke-linecap="round"/></svg>↑</button>
+
+<style>
+/* Modern layer */
+::selection{background:var(--yellow);color:#12193a}
+html{scrollbar-color:var(--orange) var(--alt)}
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--deep);transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader{animation:lhide .4s 3s forwards}@keyframes lhide{to{opacity:0;visibility:hidden}}
+.lring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;position:relative;font:800 24px "Plus Jakarta Sans",sans-serif;color:#fff}
+.lring::before{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid rgba(255,255,255,.15);border-top-color:var(--yellow);border-right-color:var(--orange);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.top{background:linear-gradient(90deg,var(--deep),var(--blue))}
+nav{background:transparent;border-bottom:0;backdrop-filter:none;padding:10px max(3vw,10px) 0;pointer-events:none}
+nav .wrap{pointer-events:auto;max-width:1240px;margin:0 auto;padding:8px 10px 8px 14px;border-radius:999px;background:light-dark(rgba(255,255,255,.82),rgba(8,26,69,.82));backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));box-shadow:0 10px 30px rgba(11,42,111,.14)}
+nav.sh{box-shadow:none}nav.sh .wrap{box-shadow:0 14px 40px rgba(11,42,111,.24)}
+@media(max-width:1060px){nav .wrap{border-radius:22px}.menu{border-radius:0 0 22px 22px;border:0;box-shadow:0 20px 40px rgba(11,42,111,.2);top:calc(100% + 6px);left:max(3vw,10px);right:max(3vw,10px);border-radius:22px}}
+.btn{border-radius:14px}
+.btn.or{background:linear-gradient(135deg,#f47a20,#ff9d3d);border-color:transparent;box-shadow:0 8px 20px rgba(244,122,32,.3)}
+.btn.ghost{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.55)}
+.hero{min-height:min(100vh,860px);margin-top:-72px;padding-top:72px}
+.hero h1 em{background:linear-gradient(90deg,var(--yellow),#ffb347,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .wrap{padding-bottom:clamp(140px,16vw,190px)}
+.sdots{bottom:clamp(150px,17vw,200px)}.scap{bottom:clamp(172px,19vw,226px)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(50px,8vw,110px);z-index:2}
+.scrolldn{position:absolute;z-index:3;left:50%;bottom:clamp(80px,10vw,120px);width:28px;height:44px;border:2px solid rgba(255,255,255,.7);border-radius:16px;transform:translateX(-50%)}
+.scrolldn span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--yellow);animation:sd 1.6s ease-in-out infinite}
+@keyframes sd{60%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+@media(max-width:600px){.scrolldn{display:none}}
+.stats{margin-top:-40px}
+.stats .in{border-radius:26px;border-bottom:0;box-shadow:0 30px 60px rgba(11,42,111,.18);background:light-dark(rgba(255,255,255,.92),rgba(16,42,102,.92));backdrop-filter:blur(10px);position:relative}
+.stats .in::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--blue),var(--orange),var(--yellow))}
+.stats b{background:linear-gradient(135deg,var(--blue),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=dark] .stats b{background:linear-gradient(135deg,var(--yellow),var(--orange));-webkit-background-clip:text;background-clip:text}
+.ticker{border-radius:16px;background:light-dark(#fff8e1,#2a2a10);box-shadow:0 8px 24px rgba(11,42,111,.08);border:1px solid light-dark(#ffe7a3,#5a4a10);color:var(--ink)}
+.ticker b{border-radius:12px;margin:4px;background:linear-gradient(135deg,#f47a20,#ff9d3d)}
+#about,#school,#facilities,#team,#admission{position:relative;overflow:hidden;isolation:isolate}
+#about::before,#facilities::before,#admission::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,199,44,.28),transparent 65%);top:-120px;right:-160px}
+#school::before,#team::before{content:"";position:absolute;z-index:-1;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(21,70,179,.16),transparent 65%);bottom:-200px;left:-200px}
+#facilities::after,#admission::after{content:"";position:absolute;z-index:-1;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(244,122,32,.16),transparent 65%);bottom:-140px;left:-120px}
+h2{letter-spacing:-.02em}
+h2 i{width:80px;height:6px;background:linear-gradient(90deg,var(--blue),var(--orange),var(--yellow))}
+.tabs button,.filters button,.seg button{border-radius:12px}
+.tabs button.on,.filters button.on,.seg button.on{background:linear-gradient(135deg,var(--blue),#2a63d6);box-shadow:0 6px 16px rgba(21,70,179,.3)}
+.seg{border-radius:16px}
+.collage .big{border-radius:28px;box-shadow:0 30px 60px rgba(11,42,111,.22),18px 18px 0 var(--yellow)}
+.plan,.info,.sat{border-radius:26px;box-shadow:0 20px 50px rgba(11,42,111,.1);border:0}
+.pcard{border-radius:28px;border-top:0;box-shadow:0 30px 60px rgba(11,42,111,.12);border:1px solid var(--line);overflow:hidden}
+.pcard::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--orange),var(--yellow))}
+.card{border-radius:24px;border:0;box-shadow:0 10px 30px rgba(11,42,111,.08);position:relative}
+.card .ph{aspect-ratio:4/3}
+.card .tag{position:absolute;top:14px;left:14px;margin:0;border-radius:999px;padding:3px 12px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.card .tx{padding:20px 22px 24px}
+.card:hover{box-shadow:0 26px 50px rgba(11,42,111,.2)}
+.ncard{border-radius:24px}
+.notices{border-radius:24px;border-top:0;box-shadow:0 20px 50px rgba(0,0,0,.2);position:relative;overflow:hidden}
+.notices::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--yellow),var(--orange))}
+.member{border:0;border-radius:24px;box-shadow:0 12px 34px rgba(11,42,111,.1);overflow:hidden;position:relative;padding-top:34px;transition:transform .3s,box-shadow .3s}
+.member::before{content:"";position:absolute;left:0;right:0;top:0;height:88px;background:linear-gradient(135deg,var(--blue),var(--orange));z-index:0}
+.member>*{position:relative}
+.member:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(11,42,111,.18)}
+.member .ph{outline:0;border:5px solid var(--card)}
+.mason{gap:14px}.mason figure{border-radius:20px}
+.mason figure::after{content:"⤢";position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);color:#12193a;font-size:18px;opacity:0;transform:scale(.7);transition:.3s}
+.mason figure:hover::after{opacity:1;transform:none}
+.form{border-radius:28px;border:0;box-shadow:0 30px 70px rgba(11,42,111,.16)}
+.admpic{border-radius:24px}
+.map{border-radius:26px;border:0;box-shadow:0 20px 50px rgba(11,42,111,.1)}
+footer{border-top:0;background:linear-gradient(160deg,var(--deep),#071f57);position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--blue),var(--orange),var(--yellow))}
+#up{background:linear-gradient(135deg,var(--blue),#2a63d6)}
+/* Admissions call-to-action band */
+.ctab{position:relative;margin:0 max(5vw,16px) clamp(48px,6vw,80px);border-radius:32px;overflow:hidden;color:#fff;background:var(--deep);isolation:isolate}
+.ctab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.ctab::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,rgba(11,42,111,.95) 0%,rgba(21,70,179,.85) 50%,rgba(244,122,32,.75) 100%)}
+.ctab .in{max-width:1180px;margin:0 auto;padding:clamp(36px,6vw,72px) clamp(22px,5vw,64px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.ctab h2{font-size:clamp(26px,3.6vw,40px);margin:0 0 6px;color:#fff}.ctab p{margin:0;color:#e3eaff;max-width:48ch}
+.ctab .cta{margin:0}
+.swipe{display:none;font-size:14px;color:var(--mut);margin:-14px 0 12px}
+#news .swipe{color:#dbe5ff}
+.mbar{display:none}
+/* Phone layout */
+@media(max-width:700px){
+ body{font-size:16px}
+ .band{padding:52px 18px}
+ h2{font-size:30px}
+ .top{display:none}
+ nav{padding:8px 10px 0}
+ nav .wrap{padding:6px 8px 6px 10px}
+ .brand{font-size:15px}.brand img{width:40px;height:40px}.brand small{font-size:12px}
+ .hero{min-height:88svh;margin-top:-62px;padding-top:62px}
+ .hero::after{background:linear-gradient(0deg,rgba(8,26,69,.95) 0%,rgba(8,26,69,.7) 45%,rgba(8,26,69,.25) 100%)}
+ .hero .wrap{padding:0 18px 120px}
+ .hero h1{font-size:40px}
+ .hero p{font-size:16px}
+ .cta{flex-direction:column;align-items:stretch}.cta .btn{width:100%}
+ .scap{display:none}
+ .sdots{left:50%;right:auto;transform:translateX(-50%);bottom:78px}
+ .stats{padding:0 14px;margin-top:-30px}
+ .stats b{font-size:24px}.stats div{padding:14px 10px}
+ .ticker{width:calc(100% - 28px);font-size:14px}.tkn{display:none}
+ .swipe{display:block}
+ #fac{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -18px;padding:4px 18px 18px;scrollbar-width:none}
+ #fac::-webkit-scrollbar,.news::-webkit-scrollbar{display:none}
+ #fac .card{flex:0 0 78%;scroll-snap-align:start}
+ #fac .card.hide{display:none}
+ .news{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -18px;padding:4px 18px 18px;scrollbar-width:none}
+ .ncard{flex:0 0 82%;scroll-snap-align:start}
+ .zone text{font-size:18px}
+ .plan{padding:8px}
+ .chips button{min-height:40px}
+ .pcard{padding:22px}
+ .pcard .ph{width:170px;height:170px;aspect-ratio:1;border-radius:50%;margin:0 auto;border:5px solid var(--yellow)}
+ .pcard::before{font-size:100px;right:16px}
+ .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .member{padding:22px 10px 16px}.member::before{height:64px}
+ .member .ph{width:96px;height:96px}
+ .member b{font-size:15px}.member span{font-size:13px}
+ .mason{grid-auto-rows:130px;gap:10px}
+ .ctab{margin:0 14px 48px;border-radius:24px}
+ .ctab .cta{width:100%}
+ .form{padding:20px}
+ .copyrow a{font-size:17px}
+ .mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:10px;right:10px;bottom:10px;z-index:45;border-radius:20px;background:light-dark(rgba(255,255,255,.9),rgba(8,26,69,.92));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 36px rgba(11,42,111,.28);border:1px solid light-dark(#fff,rgba(255,255,255,.12));padding:6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:14px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink)}
+ .mbar a i{font-style:normal;font-size:20px;line-height:1}
+ .mbar a.mid{background:linear-gradient(135deg,#f47a20,#ff9d3d);color:#fff;box-shadow:0 6px 16px rgba(244,122,32,.35)}
+ body{padding-bottom:84px}
+ #up{bottom:90px;right:14px;width:48px;height:48px}
+}
+</style>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cols=['#ffc72c','#f47a20','#ffffff','#5b8cff'];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const safeUrl=u=>{u=String(u||'').trim();return /^(https?:|photos\/|\/)/i.test(u)?u:''};
+const img=(src,alt,lazy=true)=>safeUrl(src)?`<img src="${esc(safeUrl(src))}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''} onerror="this.remove()">`:'';
+const F='https://gla.edu.np/facility/';
+
+/* Built-in content: shown when the database is not connected */
+const D={
+ settings:{},
+ slides:[['photos/campus-courtyard.jpg','Our courtyard'],['photos/campus-main.jpg','Block A — our main building'],['photos/campus-wide.jpg','The whole school']].map(([image,caption])=>({image,caption})),
+ facilities:[
+  ['GLA Dancing Star','Our own dance competition that brings out and builds students’ dancing talent.','Ot3QNnlmSB2RkxlLE1u3s7UFf7CqYoRepeWSubG5.jpeg','Activity'],
+  ['Interaction with Famous Personalities','Students meet accomplished people from many fields and learn from their journeys.','ZKettpykgUGx4fFkVnKBPtMbO8Ce1HE1jomPP175.jpeg','Activity'],
+  ['Regular Educational Tours','Trips where students learn by seeing things first-hand — and enjoy a refreshing break.','2086wyOO33V7f8n8KRKqwNKpoBUygI6BEV20xS1V.jpeg','Learning'],
+  ['Sports','Sports facilities and a wide range of games that keep students active and healthy.','J7FtWeO6bhc2SrbDJUERk7CYLtL11VTx3NAAryaM.jpeg','Facility'],
+  ['Creative Activities','Regular programmes offering many kinds of creative education.','m6KhrBXLXppG184SLCqZ7YUJDUH8r0uu2DkcdBKu.jpeg','Activity'],
+  ['Music','Musical training and competitions that help students develop their talent.','xZ2KEFkD6MpykZ6KDgog4dZFlQOejnqi2TSPLusl.jpeg','Facility'],
+  ['Happy Rishi Panchami','Festival wishes from the GLA family.','Nt3xbJTQsHnxVpnbNdfN88dmOOEmh558GPN20ijV.jpeg','Festival'],
+  ['घटस्थापनाको हार्दिक मङ्गलमय शुभकामना','Ghatasthapana wishes from the GLA family.','p93FtzQVpy8ps4sMEqF7ugpNo4K9u625kVTXNhTX.jpeg','Festival']
+ ].map(([title,body,f,category])=>({title,body,image:F+f,category})),
+ news:[
+  ['💃','Top 10 in Teej song & dance competition','Our students placed in the top 10 among 64 schools at the Teej song and dance competition organised by PABSON Kathmandu.'],
+  ['🏆','First place at national dance festival','GLA won first place at the 3rd National Dance Festival organised by the Dance Directors’ Association Nepal.'],
+  ['🏛️','Study visit to the Federal Parliament','Students made a study and observation visit to the Federal Parliament building in New Baneshwor.']
+ ].map(([icon,title,body])=>({icon,title,body,link:''})),
+ notices:[],
+ sections:[],
+ team:[['Kalpana Khanal','Teacher','iNrlUZqQFu6R3ij30x772LIktQ5h0CroJseCP0BB.jpeg'],['Madhusudan Dhungana','Teacher','rN6osjWB435l99mCH1tlEHp6vHaRzsWrT4hDNrvm.jpeg']].map(([name,role,f])=>({name,role,image:'https://gla.edu.np/team/'+f})),
+ gallery:null,
+ campus:{
+  a:['Block A','Our main building with the school name on top — two floors of classrooms with blue corridors, a blue staircase and the children’s playground beside it.','photos/campus-blocka.jpg'],
+  b:['Block B','A two-storey classroom block at the back of the courtyard, in the same blue, yellow and orange school colours.','photos/campus-wide.jpg'],
+  c:['Block C','A two-storey classroom block along the side of the courtyard, next to the stage.','photos/campus-wide.jpg'],
+  garden:['Garden','A green garden between Block A and Block B, with trees and neatly trimmed bushes.','photos/campus-main.jpg'],
+  stage:['Stage','Our open stage between Block B and Block C, with a mountain-and-temple mural — home to assemblies and programmes.','photos/campus-wide.jpg'],
+  bball:['Basketball court','The basketball court in the middle of our paved courtyard.','photos/campus-courtyard.jpg'],
+  vball:['Volleyball court','The volleyball court beside the basketball court, in the centre of the school.','photos/campus-courtyard.jpg']
+ }
+};
+D.gallery=[['photos/campus-courtyard.jpg','Our courtyard'],['photos/campus-main.jpg','Block A'],['photos/campus-blocka.jpg','Block A and playground'],['photos/campus-wide.jpg','The whole school']].map(([image,caption])=>({image,caption})).concat(D.facilities.slice(0,6).map(f=>({image:f.image,caption:f.title})));
+Object.keys(D.campus).forEach(k=>{const [title,body,image]=D.campus[k];D.campus[k]={title,body,image}});
+$$('[data-k]').forEach(el=>{if(!(el.dataset.k in D.settings))D.settings[el.dataset.k]=el.textContent.trim()});
+D.settings.phone=$('[data-tel]').textContent.trim();D.settings.email=$('[data-mail]').textContent.trim();
+let C=D;
+
+/* Rendering */
+let si=0,timer,G=[],fac=[];
+const renderSettings=s=>{
+ $$('[data-k]').forEach(el=>{const v=s[el.dataset.k];if(v!=null&&v!=='')el.textContent=v});
+ if(s.phone){$$('[data-tel]').forEach(a=>{a.textContent=s.phone;a.href='tel:'+s.phone.replace(/[^\d+]/g,'')});$$('[data-telhref]').forEach(a=>a.href='tel:'+s.phone.replace(/[^\d+]/g,''))}
+ if(s.email){$$('[data-mail]').forEach(a=>{a.textContent=s.email;a.href='mailto:'+s.email})}
+ $$('[data-href]').forEach(a=>{const u=safeUrl(s[a.dataset.href]);if(u)a.href=u});
+ if(safeUrl(s.logo))$('#logo').src=safeUrl(s.logo);
+ if(safeUrl(s.principal_photo))$('#pphoto').innerHTML=img(s.principal_photo,s.principal_name||'Principal');
+ [['#st-est','stat_est'],['#st-stu','stat_students'],['#st-staff','stat_staff']].forEach(([id,k])=>{const n=parseInt(s[k]);if(n){const b=$(id);b.dataset.n=n;b.textContent=n+b.dataset.s}});
+};
+const renderSlides=list=>{
+ $('#slides').innerHTML=list.map((s,i)=>`<div class="slide${i?'':' on'}">${img(s.image,s.caption||'School photo',i>0)}</div>`).join('');
+ $('#sdots').innerHTML=list.length>1?list.map((_,i)=>`<button class="${i?'':'on'}" aria-label="Photo ${i+1}"></button>`).join(''):'';
+ $('#scap').textContent=list[0]?.caption||'';si=0;
+ $$('#sdots button').forEach((d,k)=>d.onclick=()=>{goSlide(k);auto()});auto();
+};
+const goSlide=i=>{const slides=$$('.slide'),sd=$$('#sdots button'),list=C.slides;if(!slides.length)return;si=(i+slides.length)%slides.length;
+ slides.forEach((s,k)=>s.classList.toggle('on',k===si));sd.forEach((d,k)=>d.classList.toggle('on',k===si));$('#scap').textContent=list[si]?.caption||''};
+const auto=()=>{clearInterval(timer);if(!reduce&&C.slides.length>1)timer=setInterval(()=>goSlide(si+1),6000)};
+const renderFacilities=list=>{fac=list;
+ $('#fac').innerHTML=list.map(f=>`<article class="card reveal tilt in" data-c="${esc(f.category)}"><div class="ph">${img(f.image,f.title)}</div><div class="tx"><span class="tag ${esc(f.category)}">${esc(f.category)}</span><h3>${esc(f.title)}</h3><p>${esc(f.body)}</p></div></article>`).join('');
+ $$('#filters button').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));setCount(list.length)};
+const renderNews=list=>{
+ $('#newslist').innerHTML=list.map(n=>`<article class="ncard tilt"><div class="ic" aria-hidden="true">${esc(n.icon||'📰')}</div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${safeUrl(n.link)?`<a href="${esc(safeUrl(n.link))}">Read more →</a>`:''}</article>`).join('');
+ const items=list.map(n=>`<a class="tk" href="#news">${esc(n.icon||'')} ${esc(n.title)}</a>`).concat('<a class="tk" href="#admission">📝 Admissions open — send an enquiry</a>');
+ $('#track').innerHTML=items.join('');tkStart()};
+let tkI=0,tkTimer,tkPause=false;
+const tkShow=i=>{const el=$$('#track .tk');if(!el.length)return;const prev=tkI;tkI=(i+el.length)%el.length;
+ el.forEach((a,k)=>{a.classList.toggle('on',k===tkI);a.classList.toggle('out',k===prev&&k!==tkI)});$('#tkn').textContent=`${tkI+1}/${el.length}`};
+const tkStart=()=>{clearInterval(tkTimer);tkI=0;const el=$$('#track .tk');el.forEach(a=>a.classList.remove('on','out'));if(el[0])el[0].classList.add('on');$('#tkn').textContent=el.length?`1/${el.length}`:'';
+ if(!reduce)tkTimer=setInterval(()=>{if(!tkPause)tkShow(tkI+1)},4000)};
+$('.ticker').addEventListener('mouseenter',()=>tkPause=true);$('.ticker').addEventListener('mouseleave',()=>tkPause=false);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const renderNotices=list=>{
+ $('#noticelist').innerHTML=list.length?list.map(n=>{const d=n.date?new Date(n.date+'T00:00:00'):null;
+  return `<div class="notice">${d&&!isNaN(d)?`<time datetime="${esc(n.date)}"><b>${d.getDate()}</b>${MON[d.getMonth()]} ${d.getFullYear()}</time>`:'<span></span>'}<div><h4>${esc(n.title)}</h4>${n.body?`<p>${esc(n.body)}</p>`:''}${safeUrl(n.file_url)?`<a href="${esc(safeUrl(n.file_url))}">View attachment →</a>`:''}</div></div>`}).join(''):'<p class="empty">No notices at the moment.</p>'};
+const renderTeam=list=>{$('#teamlist').innerHTML=list.map(m=>`<div class="member reveal in"><div class="ph">${img(m.image,m.name)}</div><b>${esc(m.name)}</b><span>${esc(m.role)}</span></div>`).join('')};
+const renderGallery=list=>{G=list;$('#gal').innerHTML=list.map((g,i)=>`<figure class="ph" data-i="${i}" tabindex="0">${img(g.image,g.caption)}<figcaption>${esc(g.caption)}</figcaption></figure>`).join('')};
+let curZone='a';
+const pick=k=>{const z=C.campus[k];if(!z)return;curZone=k;$('#info').innerHTML=`<div class="ph">${img(z.image,z.title,false)}</div><div class="tx"><span class="tag">School</span><h3>${esc(z.title)}</h3><p>${esc(z.body)}</p></div>`;
+ $$('.zone').forEach(g=>g.classList.toggle('on',g.dataset.z===k));$$('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.z===k))};
+const renderCampus=c=>{$('#chips').innerHTML=Object.keys(D.campus).filter(k=>c[k]).map(k=>`<button data-z="${k}">${esc(c[k].title)}</button>`).join('');
+ Object.keys(c).forEach(k=>{const g=$(`.zone[data-z="${k}"] text`);if(g&&k!=='bball'&&k!=='vball')g.textContent=c[k].title});pick(curZone)};
+const setCount=n=>$('#fcount').textContent=`Showing ${n} of ${fac.length}`;
+const renderSections=list=>{
+ $('#custom').innerHTML=list.map(c=>{const im=safeUrl(c.image);const left=String(c.image_side||'').toLowerCase()==='left';
+  const paras=String(c.body||'').split(/\n+/).map(t=>t.trim()).filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');
+  return `<section class="band csec${left?' left':''}${im?'':' noimg'}" id="sec-${esc(c.id)}"><div class="wrap two"><div class="ctext"><h2>${esc(c.heading)}<i></i></h2>${paras}</div>${im?`<div class="cimg ph tilt">${img(im,c.heading)}</div>`:''}</div></section>`}).join('');
+ $$('#menu .cm').forEach(li=>li.remove());
+ const contact=$('#menu a[href="#contact"]').parentElement;
+ list.filter(c=>String(c.in_menu||'').toLowerCase()==='yes').forEach(c=>{const li=document.createElement('li');li.className='cm';li.innerHTML=`<a href="#sec-${esc(c.id)}">${esc(c.heading)}</a>`;contact.before(li)});
+ if(window.__revObs)$$('#custom .reveal:not(.in)').forEach(el=>window.__revObs.observe(el));else $$('#custom .reveal').forEach(el=>el.classList.add('in'));
+};
+const renderAll=()=>{renderSettings(C.settings);renderSections(C.sections);renderSlides(C.slides);renderFacilities(C.facilities);renderNews(C.news);renderNotices(C.notices);renderTeam(C.team);renderGallery(C.gallery);renderCampus(C.campus)};
+renderAll();
+
+/* Load live content from the database (admin panel edits) */
+const cfg=window.GLA_CONFIG||{};
+const db=(cfg.url&&cfg.anonKey&&window.supabase)?window.supabase.createClient(cfg.url,cfg.anonKey):null;
+if(db){(async()=>{try{
+ const q=(t,o='sort',asc=true)=>db.from(t).select('*').order(o,{ascending:asc});
+ const [s,sl,fa,nw,no,tm,ga,ca,se]=await Promise.all([db.from('settings').select('*'),q('slides'),q('facilities'),q('news'),q('notices','date',false),q('team'),q('gallery'),db.from('campus').select('*'),q('sections')]);
+ const N={...D};
+ if(s.data){N.settings={...D.settings};s.data.forEach(r=>N.settings[r.key]=r.value)}
+ if(sl.data&&sl.data.length)N.slides=sl.data;
+ if(fa.data)N.facilities=fa.data;if(nw.data)N.news=nw.data;if(no.data)N.notices=no.data;
+ if(tm.data)N.team=tm.data;if(ga.data)N.gallery=ga.data;
+ if(se.data)N.sections=se.data;
+ if(ca.data&&ca.data.length){N.campus={...D.campus};ca.data.forEach(r=>N.campus[r.key]={title:r.title,body:r.body,image:r.image})}
+ C=N;renderAll();
+}catch(err){console.warn('Could not load live content, showing built-in content.',err)}})()}
+
+/* Menu */
+const tog=$('#tog'),menu=$('#menu');
+tog.onclick=()=>{const o=menu.classList.toggle('open');tog.setAttribute('aria-expanded',o);tog.textContent=o?'✕':'☰'};
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');tog.setAttribute('aria-expanded','false');tog.textContent='☰'}});
+
+/* Button ripple */
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b||reduce)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');
+  d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),650)});
+
+/* Hero swipe */
+let hx=0;const hero=$('.hero');hero.addEventListener('touchstart',e=>hx=e.touches[0].clientX,{passive:true});
+hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-hx;if(Math.abs(dx)>50){goSlide(si+(dx<0?1:-1));auto()}});
+
+/* 3D tilt (mouse only) */
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||reduce)return;const t=e.target.closest('.tilt');
+  $$('.tilt.tilting').forEach(o=>{if(o!==t){o.style.transform='';o.classList.remove('tilting')}});
+  if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  t.classList.add('tilting');t.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
+
+/* About tabs */
+$('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  $$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t))});
+
+/* School explorer */
+$$('.zone').forEach(g=>{g.addEventListener('click',()=>pick(g.dataset.z));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.z)}})});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.z)});
+$('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));$('#cgrid').classList.toggle('mode-sat',b.dataset.m==='sat')});
+
+/* Principal read more */
+$('#rm').onclick=()=>{const o=$('#more').classList.toggle('open');$('#rm').setAttribute('aria-expanded',o);$('#rm').textContent=o?'Show less ↑':'Read full message ↓'};
+
+/* Facility filters */
+const fb=$('#filters');
+fb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  fb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));let n=0;
+  $$('#fac .card').forEach(c=>{const show=b.dataset.f==='all'||c.dataset.c===b.dataset.f;c.classList.toggle('hide',!show);if(show){n++;if(c.animate&&!reduce)c.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'})}});setCount(n)});
+
+/* Lightbox */
+const lb=$('#lb');let cur=0;
+const show=i=>{if(!G.length)return;cur=(i+G.length)%G.length;$('#lbimg').innerHTML=img(G[cur].image,G[cur].caption,false);$('#lbcap').textContent=`${G[cur].caption||''} (${cur+1}/${G.length})`};
+const openLb=i=>{show(i);lb.classList.add('open');$('#lbx').focus()};const closeLb=()=>lb.classList.remove('open');
+$('#gal').addEventListener('click',e=>{const fg=e.target.closest('figure');if(fg)openLb(+fg.dataset.i)});
+$('#gal').addEventListener('keydown',e=>{const fg=e.target.closest('figure');if(fg&&e.key==='Enter')openLb(+fg.dataset.i)});
+$('#lbx').onclick=closeLb;$('#lbp').onclick=()=>show(cur-1);$('#lbn').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+/* Multi-step admission form: saves to the database (seen in the admin panel) */
+const adm=$('#adm'),steps=$$('.step'),bars=$$('.steps div'),nx=$('#nx'),bk=$('#bk');let st=0;
+const go=s=>{st=s;steps.forEach((x,i)=>x.classList.toggle('on',i===s));bars.forEach((b,i)=>b.classList.toggle('on',i<=s));
+  bk.style.visibility=s?'visible':'hidden';nx.textContent=s===2?'Send enquiry ✓':'Next →';
+  if(s===2){const d=new FormData(adm);
+    $('#review').innerHTML=[['Student','student'],['Class','class'],['Parent','parent'],['Phone','phone']].map(([l,k])=>`<div><span>${l}</span><b>${esc(d.get(k)||'')}</b></div>`).join('')}};
+const valid=()=>{let ok=true;steps[st].querySelectorAll('[required]').forEach(f=>{const bad=!f.value.trim();f.classList.toggle('bad',bad);if(bad&&ok){f.focus();ok=false}});return ok};
+bk.onclick=()=>go(st-1);
+nx.onclick=async()=>{if(!valid())return;if(st<2)return go(st+1);
+  const d=Object.fromEntries(new FormData(adm));nx.disabled=true;nx.textContent='Sending…';
+  let sent=false;
+  if(db){const {error}=await db.from('admissions').insert({student:d.student,class:d.class,parent:d.parent,phone:d.phone,message:d.message||''});sent=!error}
+  else{const url=adm.getAttribute('action');if(url){try{const r=await fetch(url,{method:'POST',body:new FormData(adm),headers:{Accept:'application/json'}});sent=r.ok}catch(err){}}}
+  nx.disabled=false;
+  if(!sent&&(db||adm.getAttribute('action'))){nx.textContent='Send enquiry ✓';$('#review').insertAdjacentHTML('afterend','<p class="bad-msg" style="color:#d93025;margin:8px 0 0">Could not send. Please try again or call the school.</p>');return}
+  steps.forEach(x=>x.classList.remove('on'));$('#ctrl').style.display='none';$('.steps').style.display='none';$('#ok').classList.add('on');$$('.bad-msg').forEach(x=>x.remove());
+  if(!reduce)for(let i=0;i<60;i++){const c=document.createElement('span');c.className='conf';c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%4]};--x:${(Math.random()-.5)*160}px;animation-delay:${Math.random()*.4}s`;adm.appendChild(c);setTimeout(()=>c.remove(),2400)}
+  setTimeout(()=>{adm.reset();$('#ok').classList.remove('on');$('#ctrl').style.display='';$('.steps').style.display='';go(0)},6000)};
+adm.addEventListener('input',e=>e.target.classList.remove('bad'));
+adm.addEventListener('submit',e=>e.preventDefault());
+
+/* Copy buttons */
+$$('.cp').forEach(b=>b.onclick=async()=>{const v=C.settings[b.dataset.c]||'';try{await navigator.clipboard.writeText(v);b.textContent='Copied ✓'}catch(err){b.textContent='Select to copy'}setTimeout(()=>b.textContent='Copy',1800)});
+
+/* Reveal on scroll */
+$$('.band h2,.band .lead,.two>div,.pcard,.form,.cgrid,.notices').forEach(el=>el.classList.add('reveal'));
+const revObs=('IntersectionObserver' in window)&&!reduce?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revObs.unobserve(en.target)}}),{threshold:.1}):null;
+$$('.reveal:not(.in)').forEach(el=>revObs?revObs.observe(el):el.classList.add('in'));window.__revObs=revObs;
+
+/* Counting stats */
+const count=b=>{const n=+b.dataset.n,s=b.dataset.s,start=n>1000?n-60:0,t0=performance.now();
+  const tick=t=>{const p=Math.min((t-t0)/1400,1),v=Math.round(start+(+b.dataset.n-start)*(1-Math.pow(1-p,3)));b.textContent=v+s;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const statObs=('IntersectionObserver' in window)&&!reduce?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){count(en.target);statObs.unobserve(en.target)}}),{threshold:.6}):null;
+if(statObs)$$('[data-n]').forEach(b=>statObs.observe(b));
+
+/* Scroll: progress bar, nav shadow, back-to-top ring, active link */
+const bar=$('#bar'),up=$('#up'),nav=$('nav'),ring=$('#ring');
+const getLinks=()=>[...menu.querySelectorAll('a[href^="#"]')];
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight,p=h>0?y/h:0;
+  bar.style.width=p*100+'%';ring.style.strokeDashoffset=157*(1-p);nav.classList.toggle('sh',y>40);up.classList.toggle('show',y>600);
+  const links=getLinks();let best=null,bt=-1e9;links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s){const t=s.getBoundingClientRect().top;if(t<160&&t>bt){bt=t;best=a}}});links.forEach(a=>a.classList.toggle('on',a===best))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+up.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+$('#yr').textContent=new Date().getFullYear();
+
+/* Loader */
+const hideLoader=()=>$('#loader').classList.add('done');
+if(document.readyState==='complete')setTimeout(hideLoader,300);else addEventListener('load',()=>setTimeout(hideLoader,300));
+setTimeout(hideLoader,2500);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GLA Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1546b3;--deep:#0b2a6f;--orange:#f47a20;--yellow:#ffc72c;--bg:#f2f6ff;--card:#fff;--ink:#12193a;--mut:#4a5578;--line:#dfe6f5;--red:#d93025}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Mukta",system-ui,sans-serif}
+h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;margin:0 0 .4em;line-height:1.15}
+button,input,select,textarea{font:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--orange);color:#fff;font-weight:600;cursor:pointer}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.del{background:#fff;color:var(--red);border:1px solid #f3c2bf}
+.btn:disabled{opacity:.6;cursor:wait}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:16px;min-height:44px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 3px rgba(244,122,32,.2)}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:14px}label>*{margin-top:6px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+#login{max-width:400px;margin:10vh auto;background:var(--card);border-radius:20px;padding:32px;box-shadow:0 20px 50px rgba(11,42,111,.15);border-top:6px solid var(--orange)}
+#login p{color:var(--mut)}
+.err{color:var(--red);font-size:15px;min-height:1.2em}
+header{background:var(--deep);color:#fff;padding:12px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:4px solid var(--orange)}
+header h1{font-size:19px;margin:0;margin-right:auto}header a{color:var(--yellow)}
+header .who{font-size:14px;color:#c9d6f5}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:24px max(4vw,16px);max-width:1200px;margin:0 auto}
+.side{display:flex;flex-direction:column;gap:4px;position:sticky;top:16px;align-self:start}
+.side button{text-align:left;background:none;border:0;padding:10px 14px;border-radius:10px;font-weight:600;color:var(--ink);cursor:pointer;min-height:44px}
+.side button.on{background:var(--blue);color:#fff}
+.side button:hover:not(.on){background:#e3eaf9}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}.side button{flex:none}}
+.panel{background:var(--card);border-radius:18px;padding:clamp(16px,3vw,28px);border:1px solid var(--line)}
+.ptop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.ptop h2{margin:0 auto 0 0;font-size:24px}
+.hint{color:var(--mut);font-size:15px;margin:0 0 18px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.thumb{width:72px;height:54px;border-radius:8px;object-fit:cover;background:linear-gradient(135deg,var(--blue),var(--orange))}
+.row b{display:block}.row small{color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;gap:8px}.acts .btn{min-height:38px;padding:0 12px;font-size:14px}
+@media(max-width:560px){.row{grid-template-columns:56px minmax(0,1fr)}.thumb{width:56px;height:44px}.acts{grid-column:1/-1}}
+.form{background:#f7f9ff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.imgf{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.imgf img{width:120px;height:80px;object-fit:cover;border-radius:8px;background:#e3eaf9}
+.imgf .grow{flex:1 1 220px}
+.fbtns{display:flex;gap:10px;flex-wrap:wrap}
+.empty{color:var(--mut);padding:18px 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);background:var(--deep);color:#fff;padding:12px 20px;border-radius:12px;transition:transform .3s;z-index:9;font-weight:600}
+#toast.show{transform:translateX(-50%)}
+.setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.setgrid .full{grid-column:1/-1}
+@media(max-width:640px){.setgrid{grid-template-columns:1fr}}
+.adm{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.adm div{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}.adm span{color:var(--mut)}
+.warn{background:#fff4e5;border:1px solid #ffd9a8;border-radius:12px;padding:12px 16px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div id="setup" class="warn" style="display:none;max-width:600px;margin:40px auto"><b>Not connected yet.</b> Open <code>config.js</code> and paste your Supabase URL and anon key, then upload it again. See SETUP-GUIDE.txt.</div>
+
+<form id="login" style="display:none">
+  <h1>GLA Admin Panel</h1>
+  <p>Gokarneshwor Light Academy website. Sign in to edit the website.</p>
+  <label>Email<input type="email" id="em" autocomplete="username" required></label>
+  <label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
+  <p class="err" id="lerr" role="alert"></p>
+  <button class="btn" style="width:100%">Sign in</button>
+</form>
+
+<div id="app" style="display:none">
+  <header><h1>GLA Admin Panel</h1><span class="who" id="who"></span><a href="index.html" target="_blank" rel="noopener">View website ↗</a><button class="btn sec" id="out">Sign out</button></header>
+  <div class="layout">
+    <nav class="side" id="side" aria-label="Sections"></nav>
+    <main class="panel" id="panel"></main>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cfg=window.GLA_CONFIG||{};
+if(!cfg.url||!cfg.anonKey||!window.supabase){$('#setup').style.display='block';throw new Error('not configured')}
+const db=window.supabase.createClient(cfg.url,cfg.anonKey);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)};
+
+/* What can be edited */
+const CATS=['Activity','Facility','Learning','Festival'];
+const T={
+ settings:{label:'School details',special:'settings'},
+ slides:{label:'Hero slideshow',hint:'Big photos at the top of the home page. Lower order number shows first.',order:'sort',title:'caption',fields:[['image','Photo','image'],['caption','Caption','text'],['sort','Order','number']]},
+ sections:{label:'Custom sections',hint:'Add your own sections to the website — each with a heading, text and a photo. They appear after News & events. Press Enter in the text to start a new paragraph.',order:'sort',title:'heading',sub:'body',fields:[['heading','Heading','text'],['body','Text','textarea'],['image','Photo (optional)','image'],['image_side','Photo position','select',['Right','Left']],['in_menu','Show in the top menu?','select',['No','Yes']],['sort','Order','number']]},
+ notices:{label:'Notices',hint:'Notices appear in the News section, newest date first. You can attach a PDF or photo.',order:'date',desc:true,title:'title',sub:'date',fields:[['title','Title','text'],['date','Date','date'],['body','Details','textarea'],['file_url','Attachment (PDF or photo, optional)','file']]},
+ news:{label:'News & events',hint:'News cards and the scrolling "Latest" bar. Icon can be one emoji.',order:'sort',title:'title',sub:'body',fields:[['icon','Icon (emoji)','text'],['title','Title','text'],['body','Short text','textarea'],['link','Read-more link (optional)','text'],['sort','Order','number']]},
+ facilities:{label:'Facilities',hint:'Cards in the Facilities section. Category controls the filter buttons.',order:'sort',title:'title',sub:'category',fields:[['image','Photo','image'],['title','Title','text'],['body','Description','textarea'],['category','Category','select',CATS],['sort','Order','number']]},
+ team:{label:'Our team',order:'sort',title:'name',sub:'role',fields:[['image','Photo','image'],['name','Name','text'],['role','Role','text'],['sort','Order','number']]},
+ gallery:{label:'Gallery',hint:'Photos in the Gallery. The first photo is shown large.',order:'sort',title:'caption',fields:[['image','Photo','image'],['caption','Caption','text'],['sort','Order','number']]},
+ campus:{label:'School map',hint:'Text and photo shown when visitors tap a part of the school map.',order:'key',key:'key',fixed:true,title:'title',sub:'key',fields:[['image','Photo','image'],['title','Name','text'],['body','Description','textarea']]},
+ admissions:{label:'Admission enquiries',special:'admissions'}
+};
+const SETTINGS=[
+ ['hero_badge','Badge at the top (e.g. Admissions open)','text'],['tagline','Home page tagline','textarea','full'],
+ ['stat_est','Established year (B.S.)','number'],['stat_students','Number of students','number'],['stat_staff','Number of staff','number'],
+ ['address','Address','text'],['phone','Phone','text'],['email','Email','text'],
+ ['about_story','About — Our story','textarea','full'],['about_values','About — Our values','textarea','full'],['about_teach','About — How we teach','textarea','full'],['quote','Quote','text','full'],
+ ['principal_name','Principal name','text'],['principal_photo','Principal photo','image','full'],
+ ['principal_msg1','Principal message — paragraph 1','textarea','full'],['principal_msg2','Principal message — paragraph 2','textarea','full'],['principal_msg3','Principal message — paragraph 3','textarea','full'],
+ ['facebook','Facebook link','text'],['youtube','YouTube link','text'],['logo','School logo','image','full']
+];
+
+/* Upload a file to storage and return its public link */
+const upload=async(file,folder)=>{
+ if(file.size>10*1024*1024)throw new Error('File is larger than 10 MB');
+ const name=`${folder}/${Date.now()}-${file.name.replace(/[^\w.-]+/g,'_')}`;
+ const {error}=await db.storage.from('media').upload(name,file,{cacheControl:'3600',upsert:false});
+ if(error)throw error;
+ return db.storage.from('media').getPublicUrl(name).data.publicUrl;
+};
+const field=(k,label,type,opts,val,full)=>{
+ const v=val??'';const id='f_'+k;
+ if(type==='textarea')return `<label class="${full?'full':''}">${esc(label)}<textarea id="${id}">${esc(v)}</textarea></label>`;
+ if(type==='select')return `<label>${esc(label)}<select id="${id}">${opts.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+ if(type==='image'||type==='file')return `<label class="${full?'full':''}">${esc(label)}<div class="imgf">${type==='image'?`<img id="${id}_pv" src="${esc(v)}" alt="">`:''}<div class="grow"><input type="file" id="${id}_up" accept="${type==='image'?'image/*':'image/*,application/pdf'}"><input id="${id}" value="${esc(v)}" placeholder="…or paste a link" style="margin-top:8px"></div></div></label>`;
+ return `<label class="${full?'full':''}">${esc(label)}<input id="${id}" type="${type==='number'?'number':type==='date'?'date':'text'}" value="${esc(v)}"></label>`;
+};
+const wireUploads=(root,folder)=>{root.querySelectorAll('input[type=file]').forEach(inp=>inp.onchange=async()=>{
+ const f=inp.files[0];if(!f)return;const target=$('#'+inp.id.replace(/_up$/,''));toast('Uploading…');
+ try{const url=await upload(f,folder);target.value=url;const pv=$('#'+target.id+'_pv');if(pv)pv.src=url;toast('Uploaded ✓ — remember to Save')}catch(e){toast('Upload failed: '+e.message)}})};
+
+/* Screens */
+let cur='settings';
+const side=()=>{$('#side').innerHTML=Object.keys(T).map(k=>`<button data-t="${k}" class="${k===cur?'on':''}">${esc(T[k].label)}</button>`).join('')};
+$('#side').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.t;side();open()}};
+const open=()=>{const t=T[cur];if(t.special==='settings')return settings();if(t.special==='admissions')return admissions();list()};
+
+async function settings(){
+ const p=$('#panel');p.innerHTML='<p class="empty">Loading…</p>';
+ const {data,error}=await db.from('settings').select('*');if(error){p.innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
+ const S={};data.forEach(r=>S[r.key]=r.value);
+ p.innerHTML=`<div class="ptop"><h2>School details</h2></div><p class="hint">Text and contact details used across the website.</p><div class="setgrid">${SETTINGS.map(([k,l,ty,full])=>field(k,l,ty,null,S[k],full)).join('')}</div><div class="fbtns"><button class="btn" id="save">Save changes</button></div>`;
+ wireUploads(p,'settings');
+ $('#save').onclick=async()=>{const b=$('#save');b.disabled=true;
+  const rows=SETTINGS.map(([k])=>({key:k,value:$('#f_'+k).value.trim()}));
+  const {error}=await db.from('settings').upsert(rows);b.disabled=false;toast(error?'Error: '+error.message:'Saved ✓ — the website is updated')};
+}
+
+async function list(){
+ const t=T[cur],p=$('#panel');p.innerHTML='<p class="empty">Loading…</p>';
+ const {data,error}=await db.from(cur).select('*').order(t.order,{ascending:!t.desc});
+ if(error){p.innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
+ const keyOf=r=>t.key?r[t.key]:r.id;
+ p.innerHTML=`<div class="ptop"><h2>${esc(t.label)}</h2>${t.fixed?'':'<button class="btn" id="add">+ Add new</button>'}</div>${t.hint?`<p class="hint">${esc(t.hint)}</p>`:''}<div id="frm"></div><div id="rows">${data.length?data.map(r=>{
+  const im=r.image||(String(r.file_url||'').match(/\.(jpe?g|png|webp|gif)$/i)?r.file_url:'');
+  return `<div class="row" data-id="${esc(keyOf(r))}">${im?`<img class="thumb" src="${esc(im)}" alt="">`:`<div class="thumb"></div>`}<div><b>${esc(r[t.title]||'(untitled)')}</b><small>${esc(t.sub?r[t.sub]:'')}</small></div><div class="acts"><button class="btn sec" data-ed>Edit</button>${t.fixed?'':'<button class="btn del" data-del>Delete</button>'}</div></div>`}).join(''):'<p class="empty">Nothing here yet. Click "Add new".</p>'}</div>`;
+ const form=r=>{
+  $('#frm').innerHTML=`<div class="form"><h3>${r?'Edit':'Add new'}</h3>${t.fields.map(([k,l,ty,o])=>field(k,l,ty,o,r?r[k]:(ty==='date'?new Date().toLocaleDateString('en-CA'):ty==='number'?(data.length+1):ty==='select'?o[0]:''))).join('')}<div class="fbtns"><button class="btn" id="fsave">Save</button><button class="btn sec" id="fcancel">Cancel</button></div></div>`;
+  wireUploads($('#frm'),cur);$('#frm').scrollIntoView({behavior:'smooth',block:'start'});
+  $('#fcancel').onclick=()=>$('#frm').innerHTML='';
+  $('#fsave').onclick=async()=>{const b=$('#fsave');b.disabled=true;const row={};
+   t.fields.forEach(([k,,ty])=>{let v=$('#f_'+k).value.trim();if(ty==='number')v=v===''?0:+v;if(ty==='date'&&!v)v=null;row[k]=v});
+   const q=r?db.from(cur).update(row).eq(t.key||'id',keyOf(r)):db.from(cur).insert(row);
+   const {error}=await q;b.disabled=false;if(error){toast('Error: '+error.message);return}toast('Saved ✓ — the website is updated');list()};
+ };
+ if($('#add'))$('#add').onclick=()=>form(null);
+ $('#rows').onclick=async e=>{const rowEl=e.target.closest('.row');if(!rowEl)return;const r=data.find(x=>String(keyOf(x))===rowEl.dataset.id);
+  if(e.target.closest('[data-ed]'))form(r);
+  if(e.target.closest('[data-del]')){if(!confirm(`Delete "${r[t.title]||'this item'}"? This cannot be undone.`))return;
+   const {error}=await db.from(cur).delete().eq('id',r.id);toast(error?'Error: '+error.message:'Deleted');list()}};
+}
+
+async function admissions(){
+ const p=$('#panel');p.innerHTML='<p class="empty">Loading…</p>';
+ const {data,error}=await db.from('admissions').select('*').order('created_at',{ascending:false});
+ if(error){p.innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
+ p.innerHTML=`<div class="ptop"><h2>Admission enquiries</h2><button class="btn sec" id="csv">Copy as spreadsheet</button></div><p class="hint">Enquiries sent from the website form, newest first (${data.length} total).</p>${data.length?data.map(a=>`<div class="adm" data-id="${a.id}"><div><b>${esc(a.student)}</b><span>Class ${esc(a.class)}</span><span>${esc(new Date(a.created_at).toLocaleString())}</span></div><div>Parent: ${esc(a.parent)} · Phone: <a href="tel:${esc(String(a.phone).replace(/[^\d+]/g,''))}">${esc(a.phone)}</a></div>${a.message?`<div>${esc(a.message)}</div>`:''}<div style="margin-top:8px"><button class="btn del" data-del style="min-height:34px;font-size:14px">Delete</button></div></div>`).join(''):'<p class="empty">No enquiries yet.</p>'}`;
+ if($('#csv'))$('#csv').onclick=async()=>{const rows=[['Date','Student','Class','Parent','Phone','Message']].concat(data.map(a=>[new Date(a.created_at).toLocaleString(),a.student,a.class,a.parent,a.phone,a.message]));
+  const tsv=rows.map(r=>r.map(c=>String(c??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(tsv);toast('Copied — paste into Excel or Google Sheets')}catch(e){toast('Could not copy')}};
+ p.onclick=async e=>{const b=e.target.closest('[data-del]');if(!b||cur!=='admissions')return;if(!confirm('Delete this enquiry?'))return;
+  const {error}=await db.from('admissions').delete().eq('id',b.closest('.adm').dataset.id);toast(error?'Error: '+error.message:'Deleted');admissions()};
+}
+
+/* Login */
+const show=async session=>{
+ if(session){$('#login').style.display='none';$('#app').style.display='block';$('#who').textContent=session.user.email;side();open()}
+ else{$('#app').style.display='none';$('#login').style.display='block'}};
+$('#login').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';
+ const {error}=await db.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
+ if(error)$('#lerr').textContent='Wrong email or password.'};
+$('#out').onclick=()=>db.auth.signOut();
+db.auth.onAuthStateChange((_e,session)=>show(session));
+db.auth.getSession().then(({data})=>show(data.session));
+}
+</script>
+</body>
+</html>
