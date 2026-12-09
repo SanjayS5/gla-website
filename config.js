@@ -1,6 +1,6 @@
-// Supabase connection for the GLA website (Supabase → Project Settings → API Keys).
-// The publishable key is safe to put on a website. Never put a secret key here.
+// Paste your Supabase details here (Supabase → Project Settings → API).
+// Leave them empty and the website shows its built-in content instead.
 window.GLA_CONFIG = {
-  url: "https://unqhyqjhkxyaadulnrgi.supabase.co",
-  anonKey: "sb_publishable_9LRv2itdee4lHK1g6WYULA_phu7iyfj"
+  url: "",      // e.g. "https://abcdxyz.supabase.co"
+  anonKey: ""   // the long "anon public" key — safe to put here
 };

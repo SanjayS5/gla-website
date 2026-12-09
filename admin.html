@@ -89,27 +89,52 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clea
 
 /* What can be edited */
 const CATS=['Activity','Facility','Learning','Festival'];
+const NOTE_CATS=['General','Examination','Admission'];
 const T={
- settings:{label:'School details',special:'settings'},
- slides:{label:'Hero slideshow',hint:'Big photos at the top of the home page. Lower order number shows first.',order:'sort',title:'caption',fields:[['image','Photo','image'],['caption','Caption','text'],['sort','Order','number']]},
- sections:{label:'Custom sections',hint:'Add your own sections to the website — each with a heading, text and a photo. They appear after News & events. Press Enter in the text to start a new paragraph.',order:'sort',title:'heading',sub:'body',fields:[['heading','Heading','text'],['body','Text','textarea'],['image','Photo (optional)','image'],['image_side','Photo position','select',['Right','Left']],['in_menu','Show in the top menu?','select',['No','Yes']],['sort','Order','number']]},
- notices:{label:'Notices',hint:'Notices appear in the News section, newest date first. You can attach a PDF or photo.',order:'date',desc:true,title:'title',sub:'date',fields:[['title','Title','text'],['date','Date','date'],['body','Details','textarea'],['file_url','Attachment (PDF or photo, optional)','file']]},
- news:{label:'News & events',hint:'News cards and the scrolling "Latest" bar. Icon can be one emoji.',order:'sort',title:'title',sub:'body',fields:[['icon','Icon (emoji)','text'],['title','Title','text'],['body','Short text','textarea'],['link','Read-more link (optional)','text'],['sort','Order','number']]},
- facilities:{label:'Facilities',hint:'Cards in the Facilities section. Category controls the filter buttons.',order:'sort',title:'title',sub:'category',fields:[['image','Photo','image'],['title','Title','text'],['body','Description','textarea'],['category','Category','select',CATS],['sort','Order','number']]},
- team:{label:'Our team',order:'sort',title:'name',sub:'role',fields:[['image','Photo','image'],['name','Name','text'],['role','Role','text'],['sort','Order','number']]},
- gallery:{label:'Gallery',hint:'Photos in the Gallery. The first photo is shown large.',order:'sort',title:'caption',fields:[['image','Photo','image'],['caption','Caption','text'],['sort','Order','number']]},
+ settings:{label:'School details & home text',special:'settings'},
+ home:{label:'Show / hide sections',special:'home'},
+ alerts:{label:'Announcement banner',hint:'A red banner at the very top of the website for urgent news (holiday, weather closure…). It disappears by itself after the "Show until" date. Set "Show" to No to hide it early.',order:'created_at',desc:true,title:'message',sub:'expires',fields:[['message','Message (English)','textarea'],['message_ne','Message (Nepali, optional)','textarea'],['link','Link (optional)','text'],['expires','Show until','date'],['active','Show','select',['Yes','No']]]},
+ slides:{label:'Home page photos',hint:'The big photo(s) at the top of the home page. Add one photo for a still picture, or several for a slideshow. Lower order number shows first. Wide photos of the school buildings look best.',order:'sort',title:'caption',fields:[['image','Photo','image'],['caption','Description (for blind visitors)','text'],['sort','Order','number']]},
+ notices:{label:'Notices',hint:'Notice board, newest date first. The newest notice also shows in the "Latest notice" card at the top. You can attach a PDF or photo.',order:'date',desc:true,title:'title',sub:'date',fields:[['title','Title (English)','text'],['title_ne','Title (Nepali, optional)','text'],['category','Category','select',NOTE_CATS],['date','Date','date'],['body','Details','textarea'],['file_url','Attachment (PDF or photo, optional)','file']]},
+ events:{label:'Upcoming events',hint:'Shown beside the notice board with the Nepali (B.S.) date worked out automatically. Past events disappear by themselves.',order:'date',title:'title',sub:'date',fields:[['title','Event (English)','text'],['title_ne','Event (Nepali, optional)','text'],['date','Date (English calendar)','date'],['place','Place / who (e.g. Courtyard, all classes)','text']]},
+ news:{label:'News & events',hint:'News cards in "Latest from the school". Icon can be one emoji.',order:'sort',title:'title',sub:'tag',fields:[['icon','Icon (emoji)','text'],['tag','Label (e.g. Event, Competition)','text'],['title','Title (English)','text'],['title_ne','Title (Nepali, optional)','text'],['body','Short text','textarea'],['link','Read-more link (optional)','text'],['sort','Order','number']]},
+ achievements:{label:'Achievements',hint:'The "Our students make us proud" timeline.',order:'sort',title:'title',sub:'year',fields:[['year','Year (e.g. 2081 B.S.)','text'],['title','Title (English)','text'],['title_ne','Title (Nepali, optional)','text'],['body','Short text','textarea'],['sort','Order','number']]},
+ facilities:{label:'Facilities',hint:'The facility tabs. Items with category "Festival" are not shown there.',order:'sort',title:'title',sub:'category',fields:[['icon','Icon (emoji)','text'],['image','Photo','image'],['title','Title','text'],['body','Description','textarea'],['category','Category','select',CATS],['sort','Order','number']]},
+ gallery:{label:'Photo gallery',hint:'Photos in "Our school, our family". The first photo is shown large.',order:'sort',title:'caption',fields:[['image','Photo','image'],['caption','Caption','text'],['sort','Order','number']]},
+ memories:{label:'Memory Wall',hint:'Old school moments. On the same date each year the memory comes back as "On this day". On other days the one marked Featured (or the newest) is shown.',order:'date',desc:true,title:'title',sub:'date',fields:[['image','Photo','image'],['title','Title','text'],['body','Story','textarea'],['date','Date it happened','date'],['featured','Featured?','select',['No','Yes']]]},
+ sections:{label:'Custom sections',hint:'Add your own sections — each with a heading, text and a photo. They appear after the photo gallery. Choose "Show in the top menu" to add a menu link. Press Enter in the text to start a new paragraph.',order:'sort',title:'heading',sub:'body',fields:[['heading','Heading (English)','text'],['heading_ne','Heading (Nepali, optional)','text'],['body','Text (English)','textarea'],['body_ne','Text (Nepali, optional)','textarea'],['image','Photo (optional)','image'],['image_side','Photo position','select',['Right','Left']],['in_menu','Show in the top menu?','select',['No','Yes']],['sort','Order','number']]},
+ team:{label:'Our team',hint:'Teachers and staff. They appear in an "Our teachers and staff" section on the home page.',order:'sort',title:'name',sub:'role',fields:[['image','Photo','image'],['name','Name','text'],['role','Role','text'],['show_on_home','Show on website?','select',['Yes','No']],['sort','Order','number']]},
  campus:{label:'School map',hint:'Text and photo shown when visitors tap a part of the school map.',order:'key',key:'key',fixed:true,title:'title',sub:'key',fields:[['image','Photo','image'],['title','Name','text'],['body','Description','textarea']]},
- admissions:{label:'Admission enquiries',special:'admissions'}
+ admissions:{label:'Admission enquiries',special:'admissions'},
+ feedback:{label:'Feedback inbox',special:'feedback'}
 };
 const SETTINGS=[
- ['hero_badge','Badge at the top (e.g. Admissions open)','text'],['tagline','Home page tagline','textarea','full'],
+ ['_h','Top of the home page'],
+ ['hero_kicker','Small line above the headline','text'],['hero_kicker_ne','…in Nepali','text'],
+ ['hero_title','Headline (English)','text'],['hero_highlight','Highlighted gold word(s)','text'],
+ ['hero_title_ne','Headline (Nepali)','text'],['hero_highlight_ne','Highlighted word(s) (Nepali)','text'],
+ ['tagline','Text under the headline (English)','textarea','full'],['tagline_ne','Text under the headline (Nepali)','textarea','full'],
+ ['_h','Numbers'],
  ['stat_est','Established year (B.S.)','number'],['stat_students','Number of students','number'],['stat_staff','Number of staff','number'],
+ ['_h','About GLA'],
+ ['about_title','About heading (English)','text'],['about_title_ne','About heading (Nepali)','text'],
+ ['about_story','About — paragraph 1 (English)','textarea','full'],['about_story_ne','About — paragraph 1 (Nepali)','textarea','full'],
+ ['about_teach','About — paragraph 2 (English)','textarea','full'],['about_teach_ne','About — paragraph 2 (Nepali)','textarea','full'],
+ ['values_list','School values, separated by commas (also used in the moving gold band)','textarea','full'],['motto','Motto','text'],
+ ['history','History box','textarea'],['history_ne','History box (Nepali)','textarea'],
+ ['vision','Vision box','textarea'],['vision_ne','Vision box (Nepali)','textarea'],
+ ['mission','Mission box','textarea'],['mission_ne','Mission box (Nepali)','textarea'],
+ ['about_photo','About photo','image','full'],
+ ['_h','Principal'],
+ ['principal_name','Principal name','text'],['principal_title','Message heading','text'],['principal_photo','Principal photo','image','full'],
+ ['principal_msg1','Message — paragraph 1 (shown large)','textarea','full'],['principal_msg1_ne','Paragraph 1 (Nepali)','textarea','full'],
+ ['principal_msg2','Message — paragraph 2','textarea','full'],['principal_msg2_ne','Paragraph 2 (Nepali)','textarea','full'],
+ ['principal_msg3','Message — paragraph 3','textarea','full'],['principal_msg3_ne','Paragraph 3 (Nepali)','textarea','full'],
+ ['_h','Contact'],
  ['address','Address','text'],['phone','Phone','text'],['email','Email','text'],
- ['about_story','About — Our story','textarea','full'],['about_values','About — Our values','textarea','full'],['about_teach','About — How we teach','textarea','full'],['quote','Quote','text','full'],
- ['principal_name','Principal name','text'],['principal_photo','Principal photo','image','full'],
- ['principal_msg1','Principal message — paragraph 1','textarea','full'],['principal_msg2','Principal message — paragraph 2','textarea','full'],['principal_msg3','Principal message — paragraph 3','textarea','full'],
- ['facebook','Facebook link','text'],['youtube','YouTube link','text'],['logo','School logo','image','full']
+ ['facebook','Facebook link','text'],['youtube','YouTube link','text']
 ];
+const HOME_SECTIONS=[['quick','What do you need today?'],['about','About GLA'],['principal','Principal’s message'],['notices','Notice board and events'],['academics','Academic programmes'],['facilities','Facilities'],['explore','Explore our school (map)'],['achieve','Achievements'],['news','News'],['life','Photo gallery'],['team','Our team'],['memory','Memory Wall'],['library','Digital Library'],['more','Student Creativity, Parent Centre, Alumni, Magazine'],['admission','Admission enquiry'],['contact','Contact and feedback']];
 
 /* Upload a file to storage and return its public link */
 const upload=async(file,folder)=>{
@@ -134,23 +159,23 @@ const wireUploads=(root,folder)=>{root.querySelectorAll('input[type=file]').forE
 let cur='settings';
 const side=()=>{$('#side').innerHTML=Object.keys(T).map(k=>`<button data-t="${k}" class="${k===cur?'on':''}">${esc(T[k].label)}</button>`).join('')};
 $('#side').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.t;side();open()}};
-const open=()=>{const t=T[cur];if(t.special==='settings')return settings();if(t.special==='admissions')return admissions();list()};
+const open=()=>{const t=T[cur];if(t.special==='settings')return settings();if(t.special==='admissions')return admissions();if(t.special==='home')return homeSecs();if(t.special==='feedback')return feedbackBox();list()};
 
 async function settings(){
  const p=$('#panel');p.innerHTML='<p class="empty">Loading…</p>';
  const {data,error}=await db.from('settings').select('*');if(error){p.innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
  const S={};data.forEach(r=>S[r.key]=r.value);
- p.innerHTML=`<div class="ptop"><h2>School details</h2></div><p class="hint">Text and contact details used across the website.</p><div class="setgrid">${SETTINGS.map(([k,l,ty,full])=>field(k,l,ty,null,S[k],full)).join('')}</div><div class="fbtns"><button class="btn" id="save">Save changes</button></div>`;
+ p.innerHTML=`<div class="ptop"><h2>School details</h2></div><p class="hint">Text and contact details used across the website. Leave a box empty to keep the website’s built-in text. Nepali boxes are optional: without them, Nepali visitors see the English text.</p><div class="setgrid">${SETTINGS.map(([k,l,ty,full])=>k==='_h'?`<h3 class="full" style="margin:18px 0 0;grid-column:1/-1">${esc(l)}</h3>`:field(k,l,ty,null,S[k],full)).join('')}</div><div class="fbtns"><button class="btn" id="save">Save changes</button></div>`;
  wireUploads(p,'settings');
  $('#save').onclick=async()=>{const b=$('#save');b.disabled=true;
-  const rows=SETTINGS.map(([k])=>({key:k,value:$('#f_'+k).value.trim()}));
+  const rows=SETTINGS.filter(([k])=>k!=='_h').map(([k])=>({key:k,value:$('#f_'+k).value.trim()}));
   const {error}=await db.from('settings').upsert(rows);b.disabled=false;toast(error?'Error: '+error.message:'Saved ✓ — the website is updated')};
 }
 
 async function list(){
  const t=T[cur],p=$('#panel');p.innerHTML='<p class="empty">Loading…</p>';
  const {data,error}=await db.from(cur).select('*').order(t.order,{ascending:!t.desc});
- if(error){p.innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
+ if(error){p.innerHTML=`<p class="err">${esc(error.message)}${/relation|does not exist|column/i.test(error.message)?' — run supabase-upgrade-v2.sql in Supabase (SQL Editor) first.':''}</p>`;return}
  const keyOf=r=>t.key?r[t.key]:r.id;
  p.innerHTML=`<div class="ptop"><h2>${esc(t.label)}</h2>${t.fixed?'':'<button class="btn" id="add">+ Add new</button>'}</div>${t.hint?`<p class="hint">${esc(t.hint)}</p>`:''}<div id="frm"></div><div id="rows">${data.length?data.map(r=>{
   const im=r.image||(String(r.file_url||'').match(/\.(jpe?g|png|webp|gif)$/i)?r.file_url:'');
@@ -183,6 +208,23 @@ async function admissions(){
   const {error}=await db.from('admissions').delete().eq('id',b.closest('.adm').dataset.id);toast(error?'Error: '+error.message:'Deleted');admissions()};
 }
 
+
+async function homeSecs(){
+ const p=$('#panel');p.innerHTML='<p class="empty">Loading…</p>';
+ const {data,error}=await db.from('settings').select('*').eq('key','hidden_sections');if(error){p.innerHTML=`<p class="err">${esc(error.message)}</p>`;return}
+ const hid=((data[0]||{}).value||'').split(',').map(x=>x.trim());
+ p.innerHTML=`<div class="ptop"><h2>Show / hide sections</h2></div><p class="hint">Untick a section to hide it from the home page and the menu. Nothing is deleted: tick it again to bring it back.</p><div class="form">${HOME_SECTIONS.map(([id,l])=>`<label style="flex-direction:row;align-items:center;gap:10px;display:flex"><input type="checkbox" data-id="${id}" ${hid.includes(id)?'':'checked'} style="width:22px;height:22px"> ${esc(l)}</label>`).join('')}<div class="fbtns"><button class="btn" id="hsave">Save</button></div></div>`;
+ $('#hsave').onclick=async()=>{const v=$$('#panel input[data-id]').filter(x=>!x.checked).map(x=>x.dataset.id).join(',');
+  const {error}=await db.from('settings').upsert({key:'hidden_sections',value:v});toast(error?'Error: '+error.message:'Saved ✓ — the website is updated')};
+}
+async function feedbackBox(){
+ const p=$('#panel');p.innerHTML='<p class="empty">Loading…</p>';
+ const {data,error}=await db.from('feedback').select('*').order('created_at',{ascending:false});
+ if(error){p.innerHTML=`<p class="err">${esc(error.message)}${/relation|does not exist/i.test(error.message)?' — run supabase-upgrade-v2.sql in Supabase first.':''}</p>`;return}
+ p.innerHTML=`<div class="ptop"><h2>Feedback inbox</h2></div><p class="hint">Private messages from the website feedback form, newest first (${data.length} total). Only admins can see them.</p>${data.length?data.map(a=>`<div class="adm" data-id="${a.id}"><div><b>${esc(a.category||'Feedback')}</b><span>${esc(new Date(a.created_at).toLocaleString())}</span>${a.contact?`<span>From: ${esc(a.contact)}</span>`:''}</div><div>${esc(a.message)}</div><div style="margin-top:8px"><button class="btn del" data-fdel style="min-height:34px;font-size:14px">Delete</button></div></div>`).join(''):'<p class="empty">No feedback yet.</p>'}`;
+ p.onclick=async e=>{const b=e.target.closest('[data-fdel]');if(!b||cur!=='feedback')return;if(!confirm('Delete this message?'))return;
+  const {error}=await db.from('feedback').delete().eq('id',b.closest('.adm').dataset.id);toast(error?'Error: '+error.message:'Deleted');feedbackBox()};
+}
 /* Login */
 const show=async session=>{
  if(session){$('#login').style.display='none';$('#app').style.display='block';$('#who').textContent=session.user.email;side();open()}

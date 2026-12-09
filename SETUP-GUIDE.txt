@@ -29,12 +29,13 @@ STEP 2 — Create the admin login
 
 STEP 3 — Connect the website
   1. Supabase → Project Settings → API (or "Data API").
-  2. Copy the "Project URL" and the "anon public" key.
+  2. Copy the "Project URL" (Data API page) and the "Publishable key"
+     (API Keys page, starts with sb_publishable_).
   3. Open config.js and paste them between the quotes:
         url: "https://xxxx.supabase.co",
-        anonKey: "eyJ...."
-     The anon key is safe to put on a website. NEVER paste the
-     "service_role" key anywhere.
+        anonKey: "sb_publishable_...."
+     The publishable key is safe to put on a website. NEVER paste the
+     "secret" (sb_secret_) or "service_role" key anywhere.
 
 STEP 4 — Publish
   1. Upload all files (index.html, admin.html, config.js, photos folder)
